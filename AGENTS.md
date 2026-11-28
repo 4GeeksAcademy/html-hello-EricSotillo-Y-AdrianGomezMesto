@@ -101,6 +101,7 @@ Antes de abrir una PR, pasa la skill `revisar-vista`. Resumen:
 
 - Archivos, carpetas, `id` y `name` en kebab-case y minúsculas: `direccion-entrega`, `camisa-lino-blanca.webp`.
 - Imágenes de producto: `img/products/<categoría>/<slug>.webp` y `<slug>-thumb.webp` (`camisas`, `pantalones`, `calzado`, `accesorios`).
+- El nombre de cada imagen es **el slug del producto en el brief**. Si se renombra un producto, en la misma PR se renombran su imagen y su miniatura, se actualizan todas sus referencias en el HTML y se registra el cambio en `docs/plans/assets-imagenes.md`.
 - SKU: `CATEGORÍA-NNN` (`CAM-001`).
 
 ## Skills del proyecto

@@ -4,7 +4,7 @@
 > Cualquier cambio en este documento se hace en una PR propia y la aprueban los dos.
 > Los campos `[POR DEFINIR]` se completan antes de empezar las vistas.
 
-**Versión:** 0.1 (borrador) · **Equipo:** Eric Sotillo, Adrián Gómez Mesto
+**Versión:** 0.2 (borrador) · **Equipo:** Eric Sotillo, Adrián Gómez Mesto
 
 ---
 
@@ -22,13 +22,15 @@ Una marca de ropa con sede en Francia necesita un **prototipo visual y funcional
 
 | Campo | Valor |
 |---|---|
-| Nombre | `[POR DEFINIR]` (inventado; ninguna marca real) |
-| Tagline | `[POR DEFINIR]` |
-| Posicionamiento | `[POR DEFINIR]` (por ejemplo: ropa urbana sostenible, gama media-alta) |
-| Público objetivo | `[POR DEFINIR]` |
-| Tono de los textos | `[POR DEFINIR]` (por ejemplo: cercano, elegante, directo) |
+| Nombre | **Atelier Brume** (marca ficticia) |
+| Tagline | "Lo esencial, bien hecho." |
+| Posicionamiento | Moda urbana sostenible de inspiración parisina, gama media-alta. Básicos atemporales en materiales naturales (lino, algodón orgánico, lana merino, piel de curtido vegetal) con producción europea |
+| Público objetivo | Personas de 25 a 40 años, urbanas, que compran menos pero mejor y valoran la calidad y el origen de lo que visten |
+| Valores | Calidad duradera, transparencia de materiales y diseño sin estridencias |
+| Tono de los textos | Sereno, elegante y cercano. Frases cortas, sin tecnicismos ni exclamaciones |
 | Idioma del sitio | Español (`<html lang="es">`) |
 | Moneda | Euro, con formato `49,90 €` |
+| Contacto (ficticio) | `hola@atelierbrume.example` · +33 1 00 00 00 00 · París, Francia |
 
 ---
 
@@ -85,20 +87,27 @@ Todas las vistas incluyen la **misma navbar y el mismo footer** (sección 6) y e
 
 ### 5.1 Tokens (se trasladan 1:1 a `@theme` en `src/input.css`)
 
-| Token | Uso | Valor |
-|---|---|---|
-| `--color-brand-*` | Color principal (botones, enlaces, foco) | `[POR DEFINIR]` |
-| `--color-accent-*` | Acento (etiquetas "Nuevo", ofertas) | `[POR DEFINIR]` |
-| `--color-ink` | Texto principal | `[POR DEFINIR]` |
-| `--color-surface` | Fondo | `[POR DEFINIR]` |
-| `--color-error` | Errores de formulario | `[POR DEFINIR]` |
-| `--font-display` | Títulos | `[POR DEFINIR]` |
-| `--font-sans` | Texto | `[POR DEFINIR]` |
+| Token | Clase de ejemplo | Uso | Valor | Contraste (fondo `surface` / `surface-raised`) |
+|---|---|---|---|---|
+| `--color-surface` | `bg-surface` | Fondo general (crema) | `#F7F4EF` | — |
+| `--color-surface-raised` | `bg-surface-raised` | Cards, formularios y resumen del carrito | `#FFFFFF` | — |
+| `--color-ink` | `text-ink` | Texto principal | `#1F1D1B` | 15.3 / 16.8 |
+| `--color-ink-muted` | `text-ink-muted` | Texto secundario (SKU, ayudas) | `#5C5752` | 6.5 / 7.1 |
+| `--color-line` | `border-line` | Bordes de campos y separadores | `#8A847D` | 3.4 / 3.7 (mínimo de controles: 3:1) |
+| `--color-brand` | `bg-brand`, `text-brand` | Color principal (verde bosque): botones, enlaces y foco | `#2F4A3A` | 8.9 / 9.7 |
+| `--color-brand-strong` | `hover:bg-brand-strong` | Hover y activo del color principal | `#22362A` | 11.8 / 12.9 |
+| `--color-accent` | `text-accent` | Acento (terracota): etiquetas "Nuevo" y destacados | `#A8532D` | 4.9 / 5.3 |
+| `--color-error` | `text-error` | Errores de formulario | `#B42318` | 6.0 / 6.6 |
+| `--color-success` | `text-success` | Confirmaciones | `#2E6B3F` | 5.8 / 6.4 |
+| `--font-display` | `font-display` | Títulos | `ui-serif, Georgia, "Times New Roman", serif` | — |
+| `--font-sans` | `font-sans` | Texto | `system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif` | — |
+
+El texto blanco sobre `brand` (9.7:1) y sobre `accent` (5.3:1) también cumple.
 
 Reglas:
-- **Contraste mínimo:** 4.5:1 en texto normal y 3:1 en texto grande, iconos y bordes de controles. Se comprueba antes de aprobar la paleta.
+- **Contraste mínimo:** 4.5:1 en texto normal y 3:1 en texto grande, iconos y bordes de controles. Toda la paleta está comprobada.
 - Nada de colores sueltos (`text-[#333]`): siempre tokens.
-- Como máximo 2 familias tipográficas, con `font-display: swap`.
+- **Fuentes del sistema:** no se descarga ninguna fuente, lo que mejora PageSpeed. La serif da el tono editorial a los títulos.
 
 ### 5.2 Breakpoints
 
@@ -121,7 +130,7 @@ Se definen una vez en `_plantilla.html` y se copian tal cual:
 - Logo, que enlaza a `index.html`.
 - Barra de búsqueda: `<form role="search" action="catalogo.html" method="get">` con un campo `name="q"` y su `<label>`.
 - Menú de cuenta de usuario (enlaces de prototipo).
-- Enlace al carrito con contador fijo: "Carrito (3)".
+- Enlace al carrito con contador fijo: "Carrito (4)" (las unidades del carrito de ejemplo, sección 7.1). El nombre accesible es completo: "Carrito, 4 productos".
 - En móvil, un menú desplegable sin JS (`<details>` / `<summary>`).
 
 **Footer** (`<footer>`):
@@ -138,11 +147,47 @@ Se definen una vez en `_plantilla.html` y se copian tal cual:
 Convención de SKU: `CATEGORÍA-NNN`, con CAL (calzado), CAM (camisas), PAN (pantalones) y ACC (accesorios).
 Precios con **IVA incluido** (20 %). Imágenes en `img/products/<slug>.webp` y `<slug>-thumb.webp`.
 
-| SKU | Nombre | Categoría | Precio | Tallas | Imagen (slug) | En carrito |
-|---|---|---|---|---|---|---|
-| `[POR DEFINIR]` | | | | | | |
+Tallas: ropa `XS S M L XL`; calzado `36` a `45`; accesorios `Única`.
 
-Mínimo 20 productos para la rejilla del catálogo. **Los 3 productos del carrito salen de esta tabla**, con el mismo nombre, precio e imagen.
+| SKU | Nombre | Categoría | Precio | Material | Imagen (slug) |
+|---|---|---|---|---|---|
+| CAM-001 | Camisa de lino blanca | Camisas | 59,90 € | Lino europeo | `camisa-lino-blanca` |
+| CAM-002 | Camisa Oxford azul cielo | Camisas | 54,90 € | Algodón orgánico | `camisa-oxford-azul` |
+| CAM-003 | Sobrecamisa de pana caramelo | Camisas | 79,90 € | Pana de algodón orgánico | `sobrecamisa-pana-caramelo` |
+| CAM-004 | Camiseta básica cruda | Camisas | 29,90 € | Algodón orgánico | `camiseta-basica-cruda` |
+| CAM-005 | Camisa de popelín a rayas | Camisas | 49,90 € | Popelín de algodón | `camisa-popelin-rayas` |
+| PAN-001 | Pantalón chino arena | Pantalones | 64,90 € | Sarga de algodón | `pantalon-chino-arena` |
+| PAN-002 | Vaquero recto índigo | Pantalones | 79,90 € | Denim orgánico | `vaquero-recto-indigo` |
+| PAN-003 | Pantalón de lino oliva | Pantalones | 69,90 € | Lino europeo | `pantalon-lino-oliva` |
+| PAN-004 | Pantalón de pinzas antracita | Pantalones | 74,90 € | Lana y algodón | `pantalon-pinzas-antracita` |
+| PAN-005 | Jogger de punto negro | Pantalones | 49,90 € | Felpa de algodón orgánico | `jogger-punto-negro` |
+| CAL-001 | Zapatillas de piel blancas | Calzado | 99,90 € | Piel de curtido vegetal | `zapatillas-piel-blancas` |
+| CAL-002 | Mocasines de ante marrón | Calzado | 119,90 € | Ante | `mocasines-ante-marron` |
+| CAL-003 | Botines Chelsea negros | Calzado | 139,90 € | Piel de curtido vegetal | `botines-chelsea-negros` |
+| CAL-004 | Alpargatas de lona cruda | Calzado | 39,90 € | Lona y yute | `alpargatas-lona-cruda` |
+| CAL-005 | Zapatillas de lona verde | Calzado | 69,90 € | Lona de algodón | `zapatillas-lona-verde` |
+| ACC-001 | Bolso tote de lona | Accesorios | 34,90 € | Lona de algodón | `bolso-tote-lona` |
+| ACC-002 | Gorro de lana merino gris | Accesorios | 29,90 € | Lana merino | `gorro-merino-gris` |
+| ACC-003 | Cinturón de piel marrón | Accesorios | 39,90 € | Piel de curtido vegetal | `cinturon-piel-marron` |
+| ACC-004 | Bufanda de cachemira camel | Accesorios | 89,90 € | Cachemira | `bufanda-cachemira-camel` |
+| ACC-005 | Gafas de sol carey | Accesorios | 79,90 € | Acetato | `gafas-sol-carey` |
+
+### 7.1 Carrito de ejemplo (fijo)
+
+| Producto | Talla | Precio unitario | Cantidad | Total |
+|---|---|---|---|---|
+| CAM-001 Camisa de lino blanca | M | 59,90 € | 1 | 59,90 € |
+| PAN-002 Vaquero recto índigo | L | 79,90 € | 1 | 79,90 € |
+| ACC-002 Gorro de lana merino gris | Única | 29,90 € | 2 | 59,80 € |
+
+| Resumen | Importe |
+|---|---|
+| Subtotal (sin IVA) | 166,33 € |
+| IVA (20 %) | 33,27 € |
+| **Total** | **199,60 €** |
+
+Cálculo: los precios incluyen IVA, así que IVA = 199,60 × 20 / 120 = 33,27 € y subtotal = 199,60 − 33,27 = 166,33 €.
+El contador de la navbar muestra **"Carrito (4)"**: es el número de unidades (1 + 1 + 2).
 
 ---
 
@@ -244,7 +289,8 @@ Las reglas de trabajo (Git, Conventional Commits, pull requests, propiedad de ar
 |---|---|---|
 | 1 | ¿Se permite JavaScript? | Esperando la respuesta del profesorado. Mientras tanto, sin JS |
 | 2 | Dónde se publica la URL pública | `[POR DEFINIR]` (GitHub Pages, Netlify o Vercel) |
-| 3 | Nombre, posicionamiento y paleta de la marca | `[POR DEFINIR]` |
+| 3 | Nombre, posicionamiento y paleta de la marca | ✅ Atelier Brume (secciones 2 y 5) |
+| 4 | Origen de las imágenes | ✅ Bancos libres (Unsplash o Pexels). Lista en `docs/plans/assets-imagenes.md` |
 
 ---
 
@@ -253,3 +299,4 @@ Las reglas de trabajo (Git, Conventional Commits, pull requests, propiedad de ar
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 0.1 | 2026-11-28 | Borrador inicial con estructura, contratos y lineamientos comunes |
+| 0.2 | 2026-11-28 | Marca Atelier Brume, tokens con contraste verificado, 20 productos y carrito de ejemplo |

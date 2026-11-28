@@ -11,17 +11,14 @@
 
 <!-- Enlace al plan y versión implementada. Ejemplo: docs/plans/feature-carrito.md (v1.1) -->
 
-## Capturas
-
-| Móvil (375 px) | Tablet (768 px) | Escritorio (1440 px) |
-|---|---|---|
-| | | |
-
 ## Cómo probar
 
+<!-- Pasos exactos para ver el resultado en local. Sin imágenes en la PR. -->
 1. `npm install && npm run build`
 2. `uv run --with flask server.py` y abrir http://localhost:3000/...
 3.
+
+Anchos probados: <!-- por ejemplo: 320, 375, 768 y 1280 px -->
 
 ## Checklist
 

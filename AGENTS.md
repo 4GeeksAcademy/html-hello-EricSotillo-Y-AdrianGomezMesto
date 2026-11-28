@@ -83,7 +83,7 @@ Formato: `<tipo>(<ámbito>): <descripción>`
 
 - Siempre hacia `develop` (salvo la PR final, de `develop` a `main`).
 - Título con el mismo formato que un commit: `feat(carrito): vista completa del carrito`.
-- Cuerpo según `.github/pull_request_template.md` (skill `crear-pr`), **con capturas en móvil, tablet y escritorio**.
+- Cuerpo según `.github/pull_request_template.md` (skill `crear-pr`), con los pasos para probarla en local y los anchos de pantalla probados. **Sin imágenes** en el cuerpo de la PR.
 - La revisa y aprueba la otra persona antes del merge.
 
 ## Calidad mínima de cada vista

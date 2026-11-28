@@ -19,8 +19,8 @@ description: Prepara y abre una pull request profesional hacia develop, con un t
   - Resumen: qué y por qué, en 2 o 3 frases.
   - Cambios: lista concreta por archivo o sección.
   - Plan: enlace a `docs/plans/...` y versión implementada.
-  - Capturas: móvil, tablet y escritorio.
-  - Cómo probar: pasos exactos.
+  - Cómo probar: pasos exactos para verlo en local y anchos de pantalla probados.
+- **Sin imágenes** en el cuerpo de la PR: quien revisa lo comprueba en local.
   - Checklist marcado con honestidad. Lo que no se cumpla se explica en "Notas".
 
 ## 3. Publicar

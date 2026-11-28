@@ -1,6 +1,6 @@
 # Plan: Imágenes del prototipo
 
-**Versión:** 1.0 · **Estado:** aprobado
+**Versión:** 1.1 · **Estado:** aprobado
 **Responsable:** Eric y Adrián · **Rama:** `chore/setup-proyecto` · **Fecha:** 2026-11-28
 
 ## Objetivo
@@ -27,8 +27,8 @@ Conseguir el hero y las 20 fotos de producto con un estilo visual coherente, opt
 |---|---|---|---|---|
 | Hero desktop | `img/hero/hero-desktop.webp` | 1600×900 | 16:9 | 200 KB |
 | Hero móvil | `img/hero/hero-movil.webp` | 800×1000 | 4:5 | 120 KB |
-| Producto | `img/products/<slug>.webp` | 800×1000 | 4:5 | 100 KB |
-| Miniatura | `img/products/<slug>-thumb.webp` | 400×500 | 4:5 | 30 KB |
+| Producto | `img/products/<categoría>/<slug>.webp` | 800×1000 | 4:5 | 100 KB |
+| Miniatura | `img/products/<categoría>/<slug>-thumb.webp` | 400×500 | 4:5 | 30 KB |
 
 - Formato WebP, calidad de 75 a 80.
 - Los originales descargados van a `img/_originales/` (excluida de Git) con el nombre del slug: `camisa-lino-blanca.jpg`.
@@ -88,3 +88,4 @@ En las cards del catálogo, si el nombre del producto ya aparece como texto junt
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 1.0 | 2026-11-28 | Versión inicial |
+| 1.1 | 2026-11-28 | Imágenes de producto en subcarpetas por categoría |

@@ -98,7 +98,7 @@ Antes de abrir una PR, pasa la skill `revisar-vista`. Resumen:
 ## Convenciones de nombres
 
 - Archivos, carpetas, `id` y `name` en kebab-case y minúsculas: `direccion-entrega`, `camisa-lino-blanca.webp`.
-- Imágenes de producto: `img/products/<slug>.webp` y `img/products/<slug>-thumb.webp`.
+- Imágenes de producto: `img/products/<categoría>/<slug>.webp` y `<slug>-thumb.webp` (`camisas`, `pantalones`, `calzado`, `accesorios`).
 - SKU: `CATEGORÍA-NNN` (`CAM-001`).
 
 ## Skills del proyecto

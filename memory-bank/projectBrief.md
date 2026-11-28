@@ -4,7 +4,7 @@
 > Cualquier cambio en este documento se hace en una PR propia y la aprueban los dos.
 > Los campos `[POR DEFINIR]` se completan antes de empezar las vistas.
 
-**Versión:** 0.2 (borrador) · **Equipo:** Eric Sotillo, Adrián Gómez Mesto
+**Versión:** 0.3 (borrador) · **Equipo:** Eric Sotillo, Adrián Gómez Mesto
 
 ---
 
@@ -22,7 +22,7 @@ Una marca de ropa con sede en Francia necesita un **prototipo visual y funcional
 
 | Campo | Valor |
 |---|---|
-| Nombre | **Atelier Brume** (marca ficticia) |
+| Nombre | **Brume** (marca ficticia) |
 | Tagline | "Lo esencial, bien hecho." |
 | Posicionamiento | Moda urbana sostenible de inspiración parisina, gama media-alta. Básicos atemporales en materiales naturales (lino, algodón orgánico, lana merino, piel de curtido vegetal) con producción europea |
 | Público objetivo | Personas de 25 a 40 años, urbanas, que compran menos pero mejor y valoran la calidad y el origen de lo que visten |
@@ -30,7 +30,7 @@ Una marca de ropa con sede en Francia necesita un **prototipo visual y funcional
 | Tono de los textos | Sereno, elegante y cercano. Frases cortas, sin tecnicismos ni exclamaciones |
 | Idioma del sitio | Español (`<html lang="es">`) |
 | Moneda | Euro, con formato `49,90 €` |
-| Contacto (ficticio) | `hola@atelierbrume.example` · +33 1 00 00 00 00 · París, Francia |
+| Contacto (ficticio) | `hola@brume.example` · +33 1 00 00 00 00 · París, Francia |
 
 ---
 
@@ -145,7 +145,7 @@ Se definen una vez en `_plantilla.html` y se copian tal cual:
 ## 7. Catálogo de productos (datos compartidos)
 
 Convención de SKU: `CATEGORÍA-NNN`, con CAL (calzado), CAM (camisas), PAN (pantalones) y ACC (accesorios).
-Precios con **IVA incluido** (20 %). Imágenes en `img/products/<slug>.webp` y `<slug>-thumb.webp`.
+Precios con **IVA incluido** (20 %). Imágenes en `img/products/<categoría>/<slug>.webp` y `<slug>-thumb.webp`, con las carpetas `camisas`, `pantalones`, `calzado` y `accesorios`.
 
 Tallas: ropa `XS S M L XL`; calzado `36` a `45`; accesorios `Única`.
 
@@ -289,7 +289,7 @@ Las reglas de trabajo (Git, Conventional Commits, pull requests, propiedad de ar
 |---|---|---|
 | 1 | ¿Se permite JavaScript? | Esperando la respuesta del profesorado. Mientras tanto, sin JS |
 | 2 | Dónde se publica la URL pública | `[POR DEFINIR]` (GitHub Pages, Netlify o Vercel) |
-| 3 | Nombre, posicionamiento y paleta de la marca | ✅ Atelier Brume (secciones 2 y 5) |
+| 3 | Nombre, posicionamiento y paleta de la marca | ✅ Brume (secciones 2 y 5) |
 | 4 | Origen de las imágenes | ✅ Bancos libres (Unsplash o Pexels). Lista en `docs/plans/assets-imagenes.md` |
 
 ---
@@ -300,3 +300,4 @@ Las reglas de trabajo (Git, Conventional Commits, pull requests, propiedad de ar
 |---|---|---|
 | 0.1 | 2026-11-28 | Borrador inicial con estructura, contratos y lineamientos comunes |
 | 0.2 | 2026-11-28 | Marca Atelier Brume, tokens con contraste verificado, 20 productos y carrito de ejemplo |
+| 0.3 | 2026-11-28 | Marca renombrada a Brume; imágenes de producto organizadas por carpeta de categoría |

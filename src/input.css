@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Tokens de diseño de Atelier Brume. Fuente: memory-bank/projectBrief.md, sección 5.1. */
+/* Tokens de diseño de Brume. Fuente: memory-bank/projectBrief.md, sección 5.1. */
 @theme {
   --color-surface: #f7f4ef;
   --color-surface-raised: #ffffff;

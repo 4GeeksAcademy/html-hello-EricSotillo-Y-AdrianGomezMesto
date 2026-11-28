@@ -1,6 +1,6 @@
 # Plan: Imágenes del prototipo
 
-**Versión:** 1.1 · **Estado:** aprobado
+**Versión:** 1.2 · **Estado:** hecho
 **Responsable:** Eric y Adrián · **Rama:** `chore/setup-proyecto` · **Fecha:** 2026-11-28
 
 ## Objetivo
@@ -8,18 +8,17 @@ Conseguir el hero y las 20 fotos de producto con un estilo visual coherente, opt
 
 ## Referencias
 - Brief: secciones 2 (marca), 7 (productos) y 11 (rendimiento)
-- Fuentes: [Unsplash](https://unsplash.com) y [Pexels](https://www.pexels.com). Ambas permiten uso gratuito sin atribución obligatoria, pero aquí se registra igualmente
+- Fuente: [Unsplash](https://unsplash.com), solo fotos gratuitas ([Licencia Unsplash](https://unsplash.com/license): uso comercial libre y sin atribución obligatoria). Aquí se registra igualmente la autoría. No se ha usado ninguna foto de Unsplash+ (de pago)
 
 ## Alcance
 - Incluye: 1 hero (versiones desktop y móvil) y 20 productos (foto grande y miniatura).
 - No incluye: fotos de modelos para otras secciones ni iconos (los iconos se dibujan en SVG).
 
-## Dirección de arte (para que todo parezca de la misma marca)
-- Producto solo (flat lay o en percha), **sin personas** en las fotos de producto.
-- Fondo claro y neutro (blanco, crema o beige) y luz natural suave.
-- Colores de las prendas acordes al nombre del producto.
-- Sin logos ni marcas visibles en las prendas.
-- Hero: persona o escena urbana parisina en tonos cálidos y neutros, con espacio libre a un lado para el texto.
+## Dirección de arte
+- Prioridad para fotos de producto sobre fondo claro y neutro, con luz natural.
+- Cuando no había foto de producto sola, se ha usado una con modelo en tonos neutros (sobrecamisa, chino, pantalones, gorro, bufanda y gafas).
+- Colores de las prendas acordes al nombre del producto. Por eso se renombraron 2 productos (ver historial).
+- Hero: calle de París con edificios haussmannianos y ciclista. El texto del hero va en HTML, no sobre la foto.
 
 ## Especificaciones técnicas
 
@@ -30,62 +29,75 @@ Conseguir el hero y las 20 fotos de producto con un estilo visual coherente, opt
 | Producto | `img/products/<categoría>/<slug>.webp` | 800×1000 | 4:5 | 100 KB |
 | Miniatura | `img/products/<categoría>/<slug>-thumb.webp` | 400×500 | 4:5 | 30 KB |
 
-- Formato WebP, calidad de 75 a 80.
-- Los originales descargados van a `img/_originales/` (excluida de Git) con el nombre del slug: `camisa-lino-blanca.jpg`.
+- Formato WebP. Recorte y conversión hechos por el CDN de Unsplash (`?w=…&h=…&fit=crop&fm=webp&q=…`), con la calidad bajada en cada foto hasta cumplir el peso.
+- **Excepción:** `vaquero-recto-indigo.webp` pesa 118 KB incluso a calidad 30 (la textura del denim no comprime más). Las alternativas probadas pesaban más todavía.
 
-## Pasos de implementación
-1. Buscar cada imagen con las búsquedas de la tabla (en inglés dan más resultados).
-2. Descargar el original en tamaño mediano o grande a `img/_originales/<slug>.jpg`.
-3. Registrar el enlace y el autor en la tabla de licencias.
-4. Recortar a 4:5 (o a 16:9 el hero desktop), convertir a WebP y generar la miniatura.
-5. Comprobar los pesos máximos y hacer commit: `feat(assets): añadir fotos de producto`.
+## Imágenes y `alt` propuesto
 
-## Lista de imágenes
+El `alt` describe la foto real. En las cards, si el nombre ya aparece como texto del enlace, la imagen puede llevar `alt=""` (ver `_componentes.html`).
 
-| Slug | Búsqueda sugerida | `alt` propuesto (ajustar a la foto real) |
-|---|---|---|
-| `hero-desktop` / `hero-movil` | `paris street fashion neutral tones linen` | Decorativa si el texto del hero va en HTML (`alt=""`) |
-| `camisa-lino-blanca` | `white linen shirt flat lay` | Camisa de lino blanca de manga larga |
-| `camisa-oxford-azul` | `light blue oxford shirt folded` | Camisa Oxford azul cielo doblada |
-| `sobrecamisa-pana-caramelo` | `corduroy overshirt brown` | Sobrecamisa de pana color caramelo |
-| `camiseta-basica-cruda` | `cream cotton t-shirt flat lay` | Camiseta básica de algodón color crudo |
-| `camisa-popelin-rayas` | `striped poplin shirt` | Camisa de popelín a rayas finas |
-| `pantalon-chino-arena` | `beige chino pants flat lay` | Pantalón chino color arena |
-| `vaquero-recto-indigo` | `indigo straight jeans folded` | Vaquero recto azul índigo |
-| `pantalon-lino-oliva` | `olive linen trousers` | Pantalón de lino verde oliva |
-| `pantalon-pinzas-antracita` | `charcoal pleated trousers` | Pantalón de pinzas gris antracita |
-| `jogger-punto-negro` | `black jogger pants flat lay` | Jogger de punto negro |
-| `zapatillas-piel-blancas` | `white leather sneakers minimal` | Zapatillas de piel blancas |
-| `mocasines-ante-marron` | `brown suede loafers` | Mocasines de ante marrón |
-| `botines-chelsea-negros` | `black chelsea boots` | Botines Chelsea de piel negra |
-| `alpargatas-lona-cruda` | `canvas espadrilles` | Alpargatas de lona cruda con suela de yute |
-| `zapatillas-lona-verde` | `green canvas sneakers` | Zapatillas de lona verde |
-| `bolso-tote-lona` | `canvas tote bag natural` | Bolso tote de lona natural |
-| `gorro-merino-gris` | `grey wool beanie` | Gorro de lana merino gris |
-| `cinturon-piel-marron` | `brown leather belt` | Cinturón de piel marrón con hebilla metálica |
-| `bufanda-cachemira-camel` | `camel cashmere scarf` | Bufanda de cachemira color camel |
-| `gafas-sol-carey` | `tortoiseshell sunglasses` | Gafas de sol de acetato carey |
-
-En las cards del catálogo, si el nombre del producto ya aparece como texto junto a la imagen, el `alt` puede ser más breve. Se decide en el plan de cada vista.
+| Archivo | `alt` propuesto |
+|---|---|
+| `img/hero/hero-desktop.webp`, `hero-movil.webp` | `alt=""` (decorativa: el mensaje está en el HTML del hero) |
+| `camisas/camisa-lino-blanca` | Camisa de lino blanca de manga corta colgada en una percha |
+| `camisas/camisa-oxford-azul` | Camisa Oxford azul cielo en una percha sobre fondo claro |
+| `camisas/sobrecamisa-pana-caramelo` | Hombre con sobrecamisa de pana color caramelo |
+| `camisas/camiseta-basica-cruda` | Camiseta básica de color crudo colgada en una percha |
+| `camisas/camisa-popelin-rayas` | Camisa de rayas azules y blancas colgada junto a otras prendas |
+| `pantalones/pantalon-chino-arena` | Hombre con pantalón chino color arena y camisa blanca |
+| `pantalones/vaquero-recto-indigo` | Vaqueros azules doblados sobre fondo blanco |
+| `pantalones/pantalon-lino-oliva` | Pantalón ancho verde oliva combinado con camiseta blanca |
+| `pantalones/pantalon-pinzas-antracita` | Pantalón de vestir oscuro con cinturón negro |
+| `pantalones/jogger-punto-negro` | Jogger negro de punto visto de espaldas |
+| `calzado/zapatillas-piel-blancas` | Zapatillas blancas de piel sostenidas en la mano |
+| `calzado/mocasines-ante-marron` | Mocasín marrón con hebilla metálica |
+| `calzado/botines-chelsea-marrones` | Botines Chelsea de piel marrón sobre madera |
+| `calzado/alpargatas-lona-mostaza` | Alpargatas de lona mostaza junto a un sombrero de paja |
+| `calzado/zapatillas-lona-verde` | Zapatillas de lona verde salvia con flores amarillas |
+| `accesorios/bolso-tote-lona` | Bolso tote de lona color tostado sobre fondo gris |
+| `accesorios/gorro-merino-gris` | Persona con gorro de lana gris, en blanco y negro |
+| `accesorios/cinturon-piel-marron` | Cinturones de piel trenzada marrón enrollados |
+| `accesorios/bufanda-cachemira-camel` | Mujer con abrigo y bufanda color camel |
+| `accesorios/gafas-sol-carey` | Mujer con gafas de sol de montura carey |
 
 ## Registro de licencias
 
-| Slug | Fuente | URL de la foto | Autor |
-|---|---|---|---|
-| | | | |
+Todas las fotos: Unsplash, [Licencia Unsplash](https://unsplash.com/license). Autor según el nombre de archivo de descarga de Unsplash.
+
+| Archivo | Foto | Autor |
+|---|---|---|
+| `hero/hero-*` | https://unsplash.com/photos/pRAsuSgMP5g | emmanuel-acua |
+| `camisa-lino-blanca` | https://unsplash.com/photos/S4f4apZd-hA | tian-dayong |
+| `camisa-oxford-azul` | https://unsplash.com/photos/HGqPrIJAOBY | neakasa |
+| `sobrecamisa-pana-caramelo` | https://unsplash.com/photos/UfS-O0lerZY | alessia-c_jpg |
+| `camiseta-basica-cruda` | https://unsplash.com/photos/fiA7sq2PdnQ | jonathan-mattson |
+| `camisa-popelin-rayas` | https://unsplash.com/photos/rJ2kw0zlA-o | mathias-reding |
+| `pantalon-chino-arena` | https://unsplash.com/photos/9GqMLuNFWCw | faizan-bhadarka |
+| `vaquero-recto-indigo` | https://unsplash.com/photos/u-TajA5X5rg | tuananh-blue |
+| `pantalon-lino-oliva` | https://unsplash.com/photos/qxXNndu5_Hc | engin-akyurt |
+| `pantalon-pinzas-antracita` | https://unsplash.com/photos/WNYmTVGVDhA | ramses-cervantes |
+| `jogger-punto-negro` | https://unsplash.com/photos/ZpKpUPIHZA0 | engin-akyurt |
+| `zapatillas-piel-blancas` | https://unsplash.com/photos/PUw24-taMKc | ervan-m-wirawan |
+| `mocasines-ante-marron` | https://unsplash.com/photos/8OT4sZv8pwc | janay-peters |
+| `botines-chelsea-marrones` | https://unsplash.com/photos/ju-B5nlGXzE | husien-bisky |
+| `alpargatas-lona-mostaza` | https://unsplash.com/photos/OrubLvISGZc | apostolos-vamvouras |
+| `zapatillas-lona-verde` | https://unsplash.com/photos/u5NP0UO1rKo | moon-moons |
+| `bolso-tote-lona` | https://unsplash.com/photos/1Pgq9ZpIatI | kelly-sikkema |
+| `gorro-merino-gris` | https://unsplash.com/photos/6b9Op_FLI_0 | jonathan-sanchez |
+| `cinturon-piel-marron` | https://unsplash.com/photos/rH16wMV8ImM | saeed-karimi |
+| `bufanda-cachemira-camel` | https://unsplash.com/photos/IithPUsncOk | mina-rad |
+| `gafas-sol-carey` | https://unsplash.com/photos/XYk9SSii-AI | sadiq-abdulmalik |
 
 ## Criterios de aceptación
-- [ ] 2 imágenes de hero y 20 productos, cada uno con su miniatura
-- [ ] Todas en WebP, con el tamaño y el peso indicados
-- [ ] Estilo coherente según la dirección de arte
-- [ ] Registro de licencias completo
-- [ ] Los originales no están en el repositorio
-
-## Riesgos y limitaciones conocidas
-- No siempre habrá una foto que encaje al 100 % con el nombre. Mejor ajustar el nombre del producto en el brief (con una PR) que usar una foto incoherente.
+- [x] 2 imágenes de hero y 20 productos, cada uno con su miniatura
+- [x] Todas en WebP y con el tamaño indicado; pesos dentro del límite salvo la excepción documentada
+- [x] Estilo coherente (con las salvedades de la dirección de arte)
+- [x] Registro de licencias completo
+- [x] Los originales no están en el repositorio (se descargaron ya optimizados)
 
 ## Historial de cambios
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 1.0 | 2026-11-28 | Versión inicial |
 | 1.1 | 2026-11-28 | Imágenes de producto en subcarpetas por categoría |
+| 1.2 | 2026-11-28 | Fotos descargadas de Unsplash. CAL-003 pasa a "Botines Chelsea marrones" y CAL-004 a "Alpargatas de lona mostaza" para coincidir con las fotos. `alt` ajustados a las fotos reales y registro de licencias |

@@ -1,6 +1,6 @@
 # Plan: Plantilla base (navbar, footer y componentes)
 
-**Versión:** 1.0 · **Estado:** aprobado
+**Versión:** 1.0 · **Estado:** hecho
 **Responsable:** Eric (revisa Adrián) · **Rama:** `chore/setup-proyecto` · **Fecha:** 2026-11-28
 
 ## Objetivo

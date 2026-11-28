@@ -4,7 +4,7 @@
 > Cualquier cambio en este documento se hace en una PR propia y la aprueban los dos.
 > Los campos `[POR DEFINIR]` se completan antes de empezar las vistas.
 
-**Versión:** 0.3 (borrador) · **Equipo:** Eric Sotillo, Adrián Gómez Mesto
+**Versión:** 0.4 (borrador) · **Equipo:** Eric Sotillo, Adrián Gómez Mesto
 
 ---
 
@@ -163,8 +163,8 @@ Tallas: ropa `XS S M L XL`; calzado `36` a `45`; accesorios `Única`.
 | PAN-005 | Jogger de punto negro | Pantalones | 49,90 € | Felpa de algodón orgánico | `jogger-punto-negro` |
 | CAL-001 | Zapatillas de piel blancas | Calzado | 99,90 € | Piel de curtido vegetal | `zapatillas-piel-blancas` |
 | CAL-002 | Mocasines de ante marrón | Calzado | 119,90 € | Ante | `mocasines-ante-marron` |
-| CAL-003 | Botines Chelsea negros | Calzado | 139,90 € | Piel de curtido vegetal | `botines-chelsea-negros` |
-| CAL-004 | Alpargatas de lona cruda | Calzado | 39,90 € | Lona y yute | `alpargatas-lona-cruda` |
+| CAL-003 | Botines Chelsea marrones | Calzado | 139,90 € | Piel de curtido vegetal | `botines-chelsea-marrones` |
+| CAL-004 | Alpargatas de lona mostaza | Calzado | 39,90 € | Lona y yute | `alpargatas-lona-mostaza` |
 | CAL-005 | Zapatillas de lona verde | Calzado | 69,90 € | Lona de algodón | `zapatillas-lona-verde` |
 | ACC-001 | Bolso tote de lona | Accesorios | 34,90 € | Lona de algodón | `bolso-tote-lona` |
 | ACC-002 | Gorro de lana merino gris | Accesorios | 29,90 € | Lana merino | `gorro-merino-gris` |
@@ -290,7 +290,7 @@ Las reglas de trabajo (Git, Conventional Commits, pull requests, propiedad de ar
 | 1 | ¿Se permite JavaScript? | Esperando la respuesta del profesorado. Mientras tanto, sin JS |
 | 2 | Dónde se publica la URL pública | `[POR DEFINIR]` (GitHub Pages, Netlify o Vercel) |
 | 3 | Nombre, posicionamiento y paleta de la marca | ✅ Brume (secciones 2 y 5) |
-| 4 | Origen de las imágenes | ✅ Bancos libres (Unsplash o Pexels). Lista en `docs/plans/assets-imagenes.md` |
+| 4 | Origen de las imágenes | ✅ Unsplash (gratuitas). Archivos, `alt` y licencias en `docs/plans/assets-imagenes.md` |
 
 ---
 
@@ -301,3 +301,4 @@ Las reglas de trabajo (Git, Conventional Commits, pull requests, propiedad de ar
 | 0.1 | 2026-11-28 | Borrador inicial con estructura, contratos y lineamientos comunes |
 | 0.2 | 2026-11-28 | Marca Atelier Brume, tokens con contraste verificado, 20 productos y carrito de ejemplo |
 | 0.3 | 2026-11-28 | Marca renombrada a Brume; imágenes de producto organizadas por carpeta de categoría |
+| 0.4 | 2026-11-28 | CAL-003 y CAL-004 renombrados para coincidir con sus fotos |

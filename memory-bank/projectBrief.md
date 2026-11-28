@@ -116,7 +116,7 @@ Las vistas deben funcionar desde **320 px** de ancho sin scroll horizontal.
 
 ### 5.3 Componentes compartidos
 
-Se definen una vez en `_plantilla.html` y se copian tal cual:
+Se definen una vez en `_componentes.html` (página de referencia) y se copian tal cual. La navbar y el footer están en `_plantilla.html`:
 - Botón primario y botón secundario (zona clicable mínima de 44×44 px).
 - Card de producto: imagen, nombre, precio y enlace.
 - Campo de formulario: `<label>` visible, control, texto de ayuda y mensaje de error.

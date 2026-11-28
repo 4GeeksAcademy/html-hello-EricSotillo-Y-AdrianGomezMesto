@@ -39,10 +39,11 @@ uv run --with flask server.py   # servidor local en http://localhost:3000
 |---|---|
 | `index.html`, `catalogo.html`, `producto.html` | Adrián |
 | `carrito.html`, `checkout.html` | Eric |
-| `src/input.css`, `_plantilla.html`, `memory-bank/`, `AGENTS.md`, `.agents/`, `.github/` | Compartidos |
+| `src/input.css`, `_plantilla.html`, `_componentes.html`, `memory-bank/`, `AGENTS.md`, `.agents/`, `.github/` | Compartidos |
 
 - Edita **solo** los archivos de la vista en la que trabajas.
 - Los archivos compartidos se cambian en una rama y una PR propias, sin mezclarlos con el trabajo de una vista.
+- Para crear una vista, copia `_plantilla.html`. Los componentes (botones, cards, campos) se copian **tal cual** desde `_componentes.html`.
 - La navbar y el footer se copian **tal cual** desde `_plantilla.html`. Si hay que cambiarlos, se cambian en la plantilla y en las 5 vistas en la misma PR.
 
 ## Git

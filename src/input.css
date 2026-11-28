@@ -16,3 +16,11 @@
   --font-display: ui-serif, Georgia, "Times New Roman", serif;
   --font-sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
+
+/* Foco visible común a todo el sitio (WCAG 2.4.7 y 2.4.13). */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}

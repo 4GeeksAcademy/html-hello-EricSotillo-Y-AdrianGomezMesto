@@ -4,7 +4,7 @@
 > Cualquier cambio en este documento se hace en una PR propia y la aprueban los dos.
 > Los campos `[POR DEFINIR]` se completan antes de empezar las vistas.
 
-**Versión:** 0.4 (borrador) · **Equipo:** Eric Sotillo, Adrián Gómez Mesto
+**Versión:** 0.5 (borrador) · **Equipo:** Eric Sotillo, Adrián Gómez Mesto
 
 ---
 
@@ -28,7 +28,7 @@ Una marca de ropa con sede en Francia necesita un **prototipo visual y funcional
 | Público objetivo | Personas de 25 a 40 años, urbanas, que compran menos pero mejor y valoran la calidad y el origen de lo que visten |
 | Valores | Calidad duradera, transparencia de materiales y diseño sin estridencias |
 | Tono de los textos | Sereno, elegante y cercano. Frases cortas, sin tecnicismos ni exclamaciones |
-| Idioma del sitio | Español (`<html lang="es">`) |
+| Idioma del sitio | **Solo español** (`<html lang="es">`). Sin selector de idioma durante el desarrollo. La traducción a francés e inglés es una mejora opcional que se decide al final (decisión 5 de la sección 14) |
 | Moneda | Euro, con formato `49,90 €` |
 | Contacto (ficticio) | `hola@brume.example` · +33 1 00 00 00 00 · París, Francia |
 
@@ -291,6 +291,14 @@ Las reglas de trabajo (Git, Conventional Commits, pull requests, propiedad de ar
 | 2 | Dónde se publica la URL pública | `[POR DEFINIR]` (GitHub Pages, Netlify o Vercel) |
 | 3 | Nombre, posicionamiento y paleta de la marca | ✅ Brume (secciones 2 y 5) |
 | 4 | Origen de las imágenes | ✅ Unsplash (gratuitas). Archivos, `alt` y licencias en `docs/plans/assets-imagenes.md` |
+| 5 | Traducción a francés e inglés | ✅ **Todo el desarrollo en español.** Al terminar la QA, Eric y Adrián deciden si se añade como mejora opcional antes de la entrega |
+
+### 14.1 Si se aprueba la traducción (referencia para entonces)
+
+- El español sigue en la raíz; las traducciones van en `fr/` y `en/`, con las mismas 5 páginas y rutas `../` hacia `css/` e `img/`.
+- Selector en la navbar con **texto, no banderas** (las banderas representan países, no idiomas): `<a href="fr/index.html" lang="fr" hreflang="fr">Français</a>`.
+- Cada página indica sus versiones con `<link rel="alternate" hreflang="…">` y lleva el `lang` de su idioma.
+- Antes de traducir se crea el plan `docs/plans/feature-idiomas.md`.
 
 ---
 
@@ -302,3 +310,4 @@ Las reglas de trabajo (Git, Conventional Commits, pull requests, propiedad de ar
 | 0.2 | 2026-11-28 | Marca Atelier Brume, tokens con contraste verificado, 20 productos y carrito de ejemplo |
 | 0.3 | 2026-11-28 | Marca renombrada a Brume; imágenes de producto organizadas por carpeta de categoría |
 | 0.4 | 2026-11-28 | CAL-003 y CAL-004 renombrados para coincidir con sus fotos |
+| 0.5 | 2026-11-28 | Decisión de idioma: desarrollo solo en español; la traducción a FR/EN se decide al final |

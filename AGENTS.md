@@ -16,6 +16,7 @@ Si algo no está en el brief o en el plan, **pregunta antes de inventarlo**.
 - **HTML semántico + Tailwind CSS v4.** Nada más.
 - **Prohibido:** JavaScript (ni `<script>` ni atributos `on*`), React u otros frameworks, el CDN de Tailwind y otras librerías CSS.
 - La configuración del diseño vive en `src/input.css` (`@theme`). No crees `tailwind.config.js`.
+- **Idioma: todo el contenido en español.** No crees traducciones, carpetas de idioma ni selector de idioma: la traducción solo se hará si el equipo la aprueba al final y existe el plan `docs/plans/feature-idiomas.md`.
 - `css/styles.css` es un archivo generado: no lo edites a mano.
 
 ## Comandos

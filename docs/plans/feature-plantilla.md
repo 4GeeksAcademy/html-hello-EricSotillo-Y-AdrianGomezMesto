@@ -58,10 +58,10 @@ html[lang=es]
 4. Actualizar el brief y AGENTS.md con `_componentes.html`.
 
 ## Criterios de aceptación
-- [ ] Sin scroll horizontal a 320 px
-- [ ] Todo accesible con teclado y foco visible
-- [ ] HTML válido
-- [ ] Sin JavaScript
+- [x] Sin scroll horizontal a 320 px (probado a 320, 375, 768 y 1280 px)
+- [ ] Todo accesible con teclado y foco visible: el foco global está definido; falta un recorrido manual con Tab
+- [x] HTML válido: `_plantilla.html` y `_componentes.html` sin errores ni avisos en el [validador de W3C](https://validator.w3.org/nu/) (2026-11-28)
+- [x] Sin JavaScript
 
 ## Riesgos y limitaciones conocidas
 - El menú `<details>` no se cierra al hacer clic fuera (habría que usar JS). Se cierra al volver a pulsar "Mi cuenta".
@@ -71,3 +71,4 @@ html[lang=es]
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 1.0 | 2026-11-28 | Versión inicial |
+| 1.1 | 2026-11-28 | Registro de verificaciones: responsive y validación W3C superadas |

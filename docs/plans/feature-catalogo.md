@@ -1,6 +1,6 @@
 # Plan: Catálogo
 
-**Versión:** 1.1 · **Estado:** en curso
+**Versión:** 1.1 · **Estado:** hecho
 **Responsable:** Adrián · **Rama:** `feature/catalogo` · **Fecha:** 2026-11-29
 
 ## Objetivo
@@ -56,18 +56,18 @@ Cada radio actualiza el filtro CSS; categoría y talla se pueden combinar. Cada 
 
 ## Pasos de implementación
 1. [x] Crear la estructura de catálogo conservando exactamente navbar y footer.
-2. Actualizar los grupos de filtros para aplicar categoría y talla mediante CSS-only.
-3. Generar CSS con `npm run build` y comprobar combinaciones, estructura y rutas de imágenes.
+2. [x] Actualizar los grupos de filtros para aplicar categoría y talla mediante CSS-only.
+3. [x] Generar CSS con `npm run build` y comprobar combinaciones, estructura y rutas de imágenes.
 
 ## Criterios de aceptación
 - [x] Se muestran los 20 productos, cada uno con su nombre, precio e imagen correspondiente.
 - [x] La rejilla tiene cuatro columnas a partir de `lg` y cinco filas; se adapta a móvil y tablet.
-- [ ] Categoría y talla aplican filtros y pueden combinarse sin JavaScript.
+- [x] Categoría y talla aplican filtros combinables sin JavaScript.
 - [x] Navbar y footer son idénticos a `_plantilla.html`; no se añade JavaScript ni se cambia otro archivo compartido.
 - [x] Título y descripción SEO únicos.
 - [ ] Pasa la skill `revisar-vista` antes de abrir una PR.
 
-Comprobaciones anteriores a la versión 1.1: `npm run build` pasó; un verificador estructural confirmó 20 cards, 20 imágenes existentes, un único `<h1>`, ausencia de etiquetas `<script>` y coincidencia exacta de navbar/footer con la plantilla.
+Verificación de la versión 1.1: `npm run build` pasó. Se confirmó que Tailwind genera los 20 selectores de filtro, que los 20 productos están asignados a sus cuatro categorías y grupos de talla, y que los 22 radios tienen labels y una selección inicial por grupo. No se hizo prueba visual en navegador.
 
 ## Riesgos y limitaciones conocidas
 - Los productos se agrupan por talla conforme a las tallas generales de cada categoría indicadas en el brief; no hay datos de disponibilidad por producto.

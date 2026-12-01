@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es" class="scroll-pt-36 md:scroll-pt-24">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tu carrito de compra | Brume</title>
+  <meta name="description" content="Revisa los productos de tu carrito Brume, consulta el resumen del pedido y continúa al checkout de forma segura.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f7f4ef">
+  <link rel="icon" href="img/logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="flex min-h-screen flex-col bg-surface font-sans text-ink antialiased">
+
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-brand focus:px-4 focus:py-3 focus:text-white">Saltar al contenido</a>
+
+  <!-- NAVBAR: copiar sin cambios en todas las vistas -->
+  <header class="sticky top-0 z-40 border-b border-line/30 bg-surface">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-2 gap-y-3 px-4 py-3 md:flex-nowrap md:gap-x-6 md:px-6">
+
+      <a href="index.html" class="shrink-0 rounded">
+        <img src="img/logo/logo.svg" alt="Brume, ir a la página de inicio" width="112" height="32" class="h-7 w-auto sm:h-8">
+      </a>
+
+      <form role="search" action="catalogo.html" method="get" class="order-last w-full md:order-none md:max-w-md md:flex-1">
+        <label for="busqueda" class="sr-only">Buscar productos</label>
+        <div class="flex">
+          <input id="busqueda" name="q" type="search" placeholder="Buscar camisas, calzado..." class="min-h-11 w-full min-w-0 rounded-l border border-line bg-surface-raised px-3 text-ink placeholder:text-ink-muted">
+          <button type="submit" class="min-h-11 shrink-0 rounded-r bg-brand px-4 font-medium text-white hover:bg-brand-strong">Buscar</button>
+        </div>
+      </form>
+
+      <nav aria-label="Principal" class="ml-auto">
+        <ul class="flex items-center gap-1">
+          <li>
+            <a href="catalogo.html" class="inline-flex min-h-11 items-center rounded px-2 font-medium hover:underline">Catálogo</a>
+          </li>
+          <li>
+            <details class="relative">
+              <summary class="flex size-11 cursor-pointer list-none items-center justify-center rounded hover:bg-ink/5 [&::-webkit-details-marker]:hidden">
+                <svg aria-hidden="true" class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+                <span class="sr-only">Mi cuenta</span>
+              </summary>
+              <ul class="absolute right-0 z-50 mt-2 w-48 rounded border border-line/40 bg-surface-raised py-2 shadow-lg">
+                <!-- Prototipo: estas páginas no existen -->
+                <li><a href="#" class="block px-4 py-2 hover:bg-surface">Iniciar sesión</a></li>
+                <li><a href="#" class="block px-4 py-2 hover:bg-surface">Crear cuenta</a></li>
+                <li><a href="#" class="block px-4 py-2 hover:bg-surface">Mis pedidos</a></li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <a href="carrito.html" class="relative flex size-11 items-center justify-center rounded hover:bg-ink/5">
+              <svg aria-hidden="true" class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+              <span aria-hidden="true" class="absolute top-0.5 right-0.5 flex size-5 items-center justify-center rounded-full bg-accent text-xs font-semibold text-white">4</span>
+              <span class="sr-only">Carrito, 4 productos</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- FIN NAVBAR -->
+
+  <main id="contenido" tabindex="-1" class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 focus:outline-none md:px-6 md:py-10">
+    <h1 class="font-display text-3xl md:text-4xl">Tu carrito</h1>
+    <p class="mt-2 text-ink-muted">Estos son los productos de ejemplo de tu pedido.</p>
+
+    <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+      <section aria-labelledby="articulos-titulo">
+        <h2 id="articulos-titulo" class="font-display text-2xl">Productos (3)</h2>
+
+        <div class="mt-4 space-y-4 md:hidden">
+          <article class="flex gap-4 rounded border border-line/40 bg-surface-raised p-4">
+            <img src="img/products/camisas/camisa-lino-blanca-thumb.webp" alt="" width="400" height="500" loading="lazy" class="size-20 shrink-0 rounded object-cover">
+            <dl class="grid min-w-0 flex-1 grid-cols-2 gap-x-3 gap-y-2 text-sm">
+              <div class="col-span-2"><dt class="sr-only">Producto</dt><dd><a href="producto/CAM-001/" class="font-medium underline-offset-4 hover:underline">Camisa de lino blanca</a></dd></div>
+              <div><dt class="text-ink-muted">Talla</dt><dd>M</dd></div>
+              <div><dt class="text-ink-muted">Cantidad</dt><dd>1</dd></div>
+              <div><dt class="text-ink-muted">Precio unitario</dt><dd>59,90 €</dd></div>
+              <div><dt class="text-ink-muted">Total</dt><dd class="font-semibold">59,90 €</dd></div>
+            </dl>
+          </article>
+
+          <article class="flex gap-4 rounded border border-line/40 bg-surface-raised p-4">
+            <img src="img/products/pantalones/vaquero-recto-indigo-thumb.webp" alt="" width="400" height="500" loading="lazy" class="size-20 shrink-0 rounded object-cover">
+            <dl class="grid min-w-0 flex-1 grid-cols-2 gap-x-3 gap-y-2 text-sm">
+              <div class="col-span-2"><dt class="sr-only">Producto</dt><dd><a href="producto/PAN-002/" class="font-medium underline-offset-4 hover:underline">Vaquero recto índigo</a></dd></div>
+              <div><dt class="text-ink-muted">Talla</dt><dd>L</dd></div>
+              <div><dt class="text-ink-muted">Cantidad</dt><dd>1</dd></div>
+              <div><dt class="text-ink-muted">Precio unitario</dt><dd>79,90 €</dd></div>
+              <div><dt class="text-ink-muted">Total</dt><dd class="font-semibold">79,90 €</dd></div>
+            </dl>
+          </article>
+
+          <article class="flex gap-4 rounded border border-line/40 bg-surface-raised p-4">
+            <img src="img/products/accesorios/gorro-merino-gris-thumb.webp" alt="" width="400" height="500" loading="lazy" class="size-20 shrink-0 rounded object-cover">
+            <dl class="grid min-w-0 flex-1 grid-cols-2 gap-x-3 gap-y-2 text-sm">
+              <div class="col-span-2"><dt class="sr-only">Producto</dt><dd><a href="producto/ACC-002/" class="font-medium underline-offset-4 hover:underline">Gorro de lana merino gris</a></dd></div>
+              <div><dt class="text-ink-muted">Talla</dt><dd>Única</dd></div>
+              <div><dt class="text-ink-muted">Cantidad</dt><dd>2</dd></div>
+              <div><dt class="text-ink-muted">Precio unitario</dt><dd>29,90 €</dd></div>
+              <div><dt class="text-ink-muted">Total</dt><dd class="font-semibold">59,80 €</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <div class="mt-4 hidden overflow-x-auto md:block">
+          <table class="w-full border-collapse text-left text-sm">
+            <caption class="sr-only">Productos incluidos en tu carrito</caption>
+            <thead>
+              <tr class="border-b border-line text-ink-muted">
+                <th scope="col" class="px-3 py-3 font-medium">Producto</th>
+                <th scope="col" class="px-3 py-3 font-medium">Talla</th>
+                <th scope="col" class="px-3 py-3 text-right font-medium">Precio unitario</th>
+                <th scope="col" class="px-3 py-3 text-right font-medium">Cantidad</th>
+                <th scope="col" class="px-3 py-3 text-right font-medium">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-line/40">
+                <th scope="row" class="px-3 py-4 font-medium"><div class="flex items-center gap-4"><img src="img/products/camisas/camisa-lino-blanca-thumb.webp" alt="" width="400" height="500" loading="lazy" class="size-16 rounded object-cover"><a href="producto/CAM-001/" class="underline-offset-4 hover:underline">Camisa de lino blanca</a></div></th>
+                <td class="px-3 py-4">M</td><td class="px-3 py-4 text-right">59,90 €</td><td class="px-3 py-4 text-right">1</td><td class="px-3 py-4 text-right font-semibold">59,90 €</td>
+              </tr>
+              <tr class="border-b border-line/40">
+                <th scope="row" class="px-3 py-4 font-medium"><div class="flex items-center gap-4"><img src="img/products/pantalones/vaquero-recto-indigo-thumb.webp" alt="" width="400" height="500" loading="lazy" class="size-16 rounded object-cover"><a href="producto/PAN-002/" class="underline-offset-4 hover:underline">Vaquero recto índigo</a></div></th>
+                <td class="px-3 py-4">L</td><td class="px-3 py-4 text-right">79,90 €</td><td class="px-3 py-4 text-right">1</td><td class="px-3 py-4 text-right font-semibold">79,90 €</td>
+              </tr>
+              <tr class="border-b border-line/40">
+                <th scope="row" class="px-3 py-4 font-medium"><div class="flex items-center gap-4"><img src="img/products/accesorios/gorro-merino-gris-thumb.webp" alt="" width="400" height="500" loading="lazy" class="size-16 rounded object-cover"><a href="producto/ACC-002/" class="underline-offset-4 hover:underline">Gorro de lana merino gris</a></div></th>
+                <td class="px-3 py-4">Única</td><td class="px-3 py-4 text-right">29,90 €</td><td class="px-3 py-4 text-right">2</td><td class="px-3 py-4 text-right font-semibold">59,80 €</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="resumen-titulo" class="rounded border border-line/40 bg-surface-raised p-5 md:p-6">
+        <h2 id="resumen-titulo" class="font-display text-2xl">Resumen del pedido</h2>
+        <dl class="mt-5 space-y-3">
+          <div class="flex justify-between gap-4"><dt>Subtotal (sin IVA)</dt><dd class="shrink-0">166,33 €</dd></div>
+          <div class="flex justify-between gap-4"><dt>IVA (20 %)</dt><dd class="shrink-0">33,27 €</dd></div>
+          <div class="flex justify-between gap-4 border-t border-line/40 pt-3 text-lg font-semibold"><dt>Total</dt><dd class="shrink-0">199,60 €</dd></div>
+        </dl>
+        <a href="checkout.html" class="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded bg-brand px-6 text-center font-medium text-white hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">Proceder al pago</a>
+        <a href="catalogo.html" class="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded border border-line px-6 text-center font-medium hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">Seguir comprando</a>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER: copiar sin cambios en todas las vistas -->
+  <footer class="mt-16 border-t border-line/30 bg-surface-raised">
+    <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 md:px-6 lg:grid-cols-4">
+
+      <div>
+        <p class="font-display text-2xl tracking-widest">BRUME</p>
+        <p class="mt-2 text-ink-muted">Lo esencial, bien hecho.</p>
+      </div>
+
+      <nav aria-labelledby="footer-categorias">
+        <h2 id="footer-categorias" class="font-semibold">Categorías</h2>
+        <ul class="mt-3 space-y-1">
+          <li><a href="catalogo.html?categoria=calzado" class="inline-block py-1 text-ink-muted hover:text-ink hover:underline">Calzado</a></li>
+          <li><a href="catalogo.html?categoria=camisas" class="inline-block py-1 text-ink-muted hover:text-ink hover:underline">Camisas</a></li>
+          <li><a href="catalogo.html?categoria=pantalones" class="inline-block py-1 text-ink-muted hover:text-ink hover:underline">Pantalones</a></li>
+          <li><a href="catalogo.html?categoria=accesorios" class="inline-block py-1 text-ink-muted hover:text-ink hover:underline">Accesorios</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-legal">
+        <h2 id="footer-legal" class="font-semibold">Legal</h2>
+        <ul class="mt-3 space-y-1">
+          <!-- Prototipo: estas páginas no existen -->
+          <li><a href="#" class="inline-block py-1 text-ink-muted hover:text-ink hover:underline">Términos y condiciones</a></li>
+          <li><a href="#" class="inline-block py-1 text-ink-muted hover:text-ink hover:underline">Política de privacidad</a></li>
+          <li><a href="#" class="inline-block py-1 text-ink-muted hover:text-ink hover:underline">Sobre la marca</a></li>
+          <li><a href="#" class="inline-block py-1 text-ink-muted hover:text-ink hover:underline">Declaración de accesibilidad</a></li>
+        </ul>
+      </nav>
+
+      <section aria-labelledby="footer-contacto">
+        <h2 id="footer-contacto" class="font-semibold">Contacto</h2>
+        <address class="mt-3 space-y-1 not-italic text-ink-muted">
+          <p><a href="mailto:hola@brume.example" class="inline-block py-1 hover:text-ink hover:underline">hola@brume.example</a></p>
+          <p><a href="tel:+33100000000" class="inline-block py-1 hover:text-ink hover:underline">+33 1 00 00 00 00</a></p>
+          <p class="py-1">París, Francia</p>
+        </address>
+      </section>
+    </div>
+
+    <div class="border-t border-line/30">
+      <p class="mx-auto max-w-7xl px-4 py-4 text-sm text-ink-muted md:px-6">© 2026 Brume. Prototipo con fines formativos.</p>
+    </div>
+  </footer>
+  <!-- FIN FOOTER -->
+
+</body>
+</html>

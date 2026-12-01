@@ -1,6 +1,6 @@
 # Plan: Checkout
 
-**Versión:** 1.5 · **Estado:** implementado (QA de correcciones)
+**Versión:** 1.7 · **Estado:** implementado (QA comprobado por el usuario; PR pendiente)
 **Responsable:** Eric Sotillo · **Rama:** `feature/checkout` · **Fecha:** 2026-12-01
 
 ## Objetivo
@@ -55,6 +55,14 @@ Crear la vista de checkout de Brume como prototipo estático responsive y accesi
 - Quitar el borde exterior del bloque principal de confirmación, conservando fondo y espaciado.
 - Mantener explícito que la confirmación es estática y ficticia y no representa un pedido, pago ni correo real.
 
+## QA y correcciones v1.6
+- QA de envío detectó que la validación HTML nativa bloqueaba el evento `submit` cuando había controles inválidos en fieldsets ocultos, impidiendo mostrar el resumen personalizado y mover el foco. Se añadió `novalidate` al formulario para ejecutar la validación personalizada con `checkValidity()`; los mensajes por campo siguen usando `reportValidity()`.
+- Verificado con los 12 controles vacíos desde el paso 3: se muestra resumen accesible, se navega al paso 1 y se enfoca `#nombre`; todos los controles inválidos reciben clase y `aria-invalid`.
+- Verificado con datos de ejemplo válidos: todos los controles pasan `checkValidity()`, se puede terminar el flujo y la URL de confirmación permanece sin datos (`?` vacío); los inputs no tienen `name`.
+- Responsive: comprobados los viewports 320, 375, 768, 1024 y 1440 px, sin overflow horizontal (el documento no excede el viewport).
+- El usuario confirma que completó las demás comprobaciones pendientes y que funcionan. W3C reportó que `autocomplete="street-address"` y `autocomplete="shipping street-address"` no son válidos para el input en esta página; se retiró `autocomplete` del campo de dirección. El usuario confirma que Checkout ya pasa W3C tras la corrección; confirmación de pedido también reportada sin errores.
+- Usuario confirma correctos: teclado, zoom al 200 %, lector de pantalla y revisión restante. No se recibieron incidencias.
+
 ## Estructura HTML
 ```text
 html[lang=es]
@@ -92,7 +100,7 @@ La confirmación es una página estática de demostración. No confirma que el f
 - Mantener `lang="es"`, skip link, landmarks, foco visible y navbar/footer de plantilla.
 - Un único `<h1>`, encabezados jerárquicos, `<ol>` para los pasos y un solo `<form>`.
 - Cada fieldset tendrá `<legend>`; cada input tendrá `<label>` visible asociado.
-- Aplicar `autocomplete` del brief: `given-name`, `family-name`, `email`, `tel`, `street-address`, `postal-code`, `address-level2`, `country-name`, `cc-name`, `cc-number`, `cc-exp` y `cc-csc`.
+- Aplicar autocomplete válido para cada campo conforme al estándar; el campo Dirección no lleva `autocomplete` hasta confirmar una combinación aceptada por el validador.
 - `inputmode="numeric"` en número de tarjeta y CVC; `autocomplete="cc-number"` y `autocomplete="cc-csc"` respectivamente.
 - No pedir dos veces la misma información (WCAG 3.3.7).
 - Botones y enlaces con foco visible y área clicable mínima de 24×24 px (preferible 44×44 px).
@@ -127,11 +135,14 @@ La confirmación es una página estática de demostración. No confirma que el f
 - [x] Resumen estático: subtotal 166,33 €, IVA 33,27 €, total 199,60 €.
 - [x] Metadatos propios y `noindex`; navbar/footer copiados de `_plantilla.html`.
 - [x] JavaScript local mínimo para filtrado de caracteres, resumen de validación y formato numérico; no se transmiten ni almacenan datos.
-- [x] Márgenes laterales de inputs comprobados en desktop y móvil sin desbordamiento; navegación por teclado pendiente de revisión específica.
-- [x] `npm run build` y `git diff --check` pasan. La revisión completa del flujo, el validador HTML y la skill `revisar-vista` siguen pendientes.
+- [x] Errores desde un paso oculto: muestra resumen, revela el paso del primer campo inválido y enfoca el control.
+- [x] Datos válidos permiten llegar a confirmación; no se serializan datos del checkout en la URL.
+- [x] Márgenes laterales de inputs comprobados en desktop y móvil sin desbordamiento.
+- [x] `npm run build` y `git diff --check` pasan; usuario confirma que las comprobaciones restantes de teclado, zoom al 200 %, lector de pantalla y revisión funcionan.
+- [x] Usuario confirma resultado limpio del validador HTML para Checkout tras retirar `autocomplete` inválido de Dirección.
 
 ## Riesgos y limitaciones conocidas
-- Los enlaces de paso con `:target` cambian visibilidad pero no validan el paso previo. El envío aplica validación personalizada con JavaScript para mostrar el resumen y llevar al primer campo inválido, incluso en un paso oculto; se debe mantener esta ruta verificada al hacer cambios.
+- Los enlaces de paso con `:target` cambian visibilidad pero no validan el paso previo. El envío aplica validación personalizada con JavaScript (`novalidate` + `checkValidity`) para mostrar el resumen y llevar al primer campo inválido, incluso en un paso oculto; se debe mantener esta ruta verificada al hacer cambios.
 - No existe backend de pago. Los campos de tarjeta solo son maqueta y no deben recibir datos reales.
 - Sin backend no es posible generar un número único, tramitar el pedido ni enviar un correo. La pantalla de confirmación es fija y simulada; el texto no debe inducir a creer que esas acciones ocurrieron.
 - Checkout no puede conectarse a un carrito dinámico mientras sigan vigentes las restricciones del brief.
@@ -146,6 +157,8 @@ La confirmación es una página estática de demostración. No confirma que el f
 | 1.3 | 2026-12-01 | Registrar ajustes de pestañas, superficies sin bordes, espaciado y validación al abandonar/enviar |
 | 1.4 | 2026-12-01 | Registrar errores guiados, bordes destacados y formato numérico con JavaScript local mínimo |
 | 1.5 | 2026-12-01 | Registrar márgenes laterales, filtrado/validación de ciudad, país y titular, y eliminación del borde exterior de confirmación |
+| 1.6 | 2026-12-01 | QA local integral; corregir el submit bloqueado por validación nativa y registrar pruebas de errores ocultos, datos válidos y responsive |
+| 1.8 | 2026-12-01 | Registrar resultado W3C limpio confirmado por el usuario tras retirar autocomplete inválido de Dirección; QA externo completado |
 
 ## QA de implementación
 - Build: `npm run build` correcto; `git diff --check` sin errores.
@@ -153,4 +166,7 @@ La confirmación es una página estática de demostración. No confirma que el f
 - Navegador: carga correcta de Checkout y confirmación; enlaces llevan a los pasos 2 y 3; confirmación presenta el número de ejemplo y las advertencias.
 - Responsive: sin overflow horizontal comprobado con viewport 320, 375, 768, 1024 y 1440 px.
 - Navegador: margen lateral de inputs comprobado en desktop/móvil; ciudad, país y titular filtran dígitos al escribir; tarjeta, caducidad y CVC mantienen sus formatos; confirmación sin borde exterior.
-- Aún pendiente: prueba completa de teclado, validación HTML y skill `revisar-vista`.
+- Validación submit: campos vacíos desde paso 3 -> resumen visible, paso 1 y foco en primer error; datos válidos -> confirmación con query vacío.
+- Responsive: 320, 375, 768, 1024 y 1440 px sin overflow horizontal.
+- Usuario confirma: teclado, zoom 200 %, lector de pantalla y demás comprobaciones funcionan.
+- W3C: usuario confirma Checkout sin errores tras retirar `autocomplete` de Dirección; confirmación-pedido.html también reportada OK.

@@ -112,7 +112,7 @@
 
     <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
       <div id="checkout-error" class="checkout-error mb-4 hidden" role="alert" tabindex="-1" aria-live="assertive"></div>
-      <form class="checkout-form space-y-6" action="confirmacion-pedido.html" method="get">
+      <form class="checkout-form space-y-6" action="confirmacion-pedido.html" method="get" novalidate>
         <fieldset id="datos-personales" class="block border-0 bg-surface p-0 target:block md:p-0">
           <legend class="px-2 font-display text-2xl">1. Datos personales</legend>
           <p class="mb-5 text-sm text-ink-muted">Usaremos estos datos solo como ejemplo visual.</p>
@@ -128,7 +128,7 @@
         <fieldset id="direccion-entrega" class="hidden rounded border border-line/40 bg-surface p-5 target:block md:p-6">
           <legend class="px-2 font-display text-2xl">2. Dirección de entrega</legend>
           <div class="mt-2 grid gap-5 sm:grid-cols-2">
-            <div class="sm:col-span-2"><label for="calle" class="block font-medium">Dirección</label><input id="calle" type="text" autocomplete="street-address" minlength="5" maxlength="120" title="Introduce una dirección de al menos 5 caracteres." required class="mt-1 min-h-11 w-full rounded border border-line bg-white px-3"></div>
+            <div class="sm:col-span-2"><label for="calle" class="block font-medium">Dirección</label><input id="calle" type="text" minlength="5" maxlength="120" title="Introduce una dirección de al menos 5 caracteres." required class="mt-1 min-h-11 w-full rounded border border-line bg-white px-3"></div>
             <div><label for="codigo-postal" class="block font-medium">Código postal</label><input id="codigo-postal" type="text" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" title="Introduce un código postal de 5 cifras." required class="mt-1 min-h-11 w-full rounded border border-line bg-white px-3"></div>
             <div><label for="ciudad" class="block font-medium">Ciudad</label><input id="ciudad" type="text" autocomplete="address-level2" minlength="2" maxlength="80" pattern="[\p{L}' \x2d]{2,80}" title="Introduce una ciudad de 2 a 80 letras." required class="mt-1 min-h-11 w-full rounded border border-line bg-white px-3"></div>
             <div class="sm:col-span-2"><label for="pais" class="block font-medium">País</label><input id="pais" type="text" autocomplete="country-name" minlength="2" maxlength="60" pattern="[\p{L}' \x2d]{2,60}" title="Introduce el nombre del país usando solo letras." required class="mt-1 min-h-11 w-full rounded border border-line bg-white px-3"></div>

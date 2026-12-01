@@ -4,35 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Finalizar compra | Brume</title>
-  <meta name="description" content="Completa los pasos de compra de Brume. Este prototipo no procesa pagos ni almacena tus datos.">
+  <meta name="description" content="Completa los datos de ejemplo para finalizar la compra en Brume. Este prototipo no procesa pagos ni almacena tus datos.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#f7f4ef">
   <style>
-    .checkout-form:has(#direccion-entrega:target) #datos-personales,
-    .checkout-form:has(#pago-tarjeta:target) #datos-personales,
-    .checkout-form:has(#pago-tarjeta:target) #direccion-entrega { display: none; }
-    .checkout-form #datos-personales { display: block; }
-    .checkout-form #direccion-entrega:target,
-    .checkout-form #pago-tarjeta:target { display: block; }
-    .checkout-steps li:nth-child(2),
-    .checkout-steps li:nth-child(3) { border-color: var(--color-line); font-weight: 400; }
-    .checkout-steps li:nth-child(2) span,
-    .checkout-steps li:nth-child(3) span { color: inherit; }
-    body:has(#direccion-entrega:target) .checkout-steps li:nth-child(1),
-    body:has(#pago-tarjeta:target) .checkout-steps li:nth-child(1) { border-color: rgb(222 216 207 / 0.4); font-weight: 400; }
-    body:has(#direccion-entrega:target) .checkout-steps li:nth-child(1) span,
-    body:has(#pago-tarjeta:target) .checkout-steps li:nth-child(1) span { color: inherit; }
-    body:has(#direccion-entrega:target) .checkout-steps li:nth-child(2),
-    body:has(#pago-tarjeta:target) .checkout-steps li:nth-child(3) { border-color: var(--color-brand); font-weight: 600; }
-    body:has(#direccion-entrega:target) .checkout-steps li:nth-child(2) span,
-    body:has(#pago-tarjeta:target) .checkout-steps li:nth-child(3) span { color: var(--color-brand); }
     .checkout-form input { background-color: #fff; }
-    .checkout-steps a { display: block; border-bottom: 2px solid transparent; padding: .75rem 1rem; color: inherit; text-decoration: none; }
-    .checkout-steps li { border: 0; background: transparent; padding: 0; }
-    .checkout-steps li[aria-current="step"] a { border-color: var(--color-brand); color: var(--color-brand); font-weight: 600; }
-    body:not(:has(#direccion-entrega:target, #pago-tarjeta:target)) .checkout-steps li:nth-child(1) a,
-    body:has(#direccion-entrega:target) .checkout-steps li:nth-child(2) a,
-    body:has(#pago-tarjeta:target) .checkout-steps li:nth-child(3) a { border-color: var(--color-brand); color: var(--color-brand); font-weight: 600; }
     .checkout-form input { display: block; width: calc(100% - 1rem); margin: .5rem .5rem 1rem; }
     .checkout-steps { display: flex; flex-direction: column; gap: .25rem; }
     @media (min-width: 640px) { .checkout-steps { flex-direction: row; } }
@@ -40,10 +16,8 @@
     .checkout-form fieldset:not(#datos-personales) { border: 0; padding: 0; background: var(--color-surface); }
     .order-summary { border: 0; background: var(--color-surface); padding: 0; }
     .checkout-form fieldset > div:not(:first-child) { margin-top: 1.5rem; }
-    .checkout-form input:invalid:not(:placeholder-shown) { border-color: #b42318; }
-    .checkout-form input:user-invalid,
-    .checkout-form input.is-invalid { border: 2px solid #b42318 !important; box-shadow: 0 0 0 3px rgb(180 35 24 / 18%); }
-    .checkout-error { border-left: 4px solid #b42318; background: #fff1f0; padding: .875rem 1rem; color: #7a1711; }
+    .checkout-form input:invalid { border-color: #b42318; }
+    .checkout-form input:user-invalid { border: 2px solid #b42318; box-shadow: 0 0 0 3px rgb(180 35 24 / 18%); }
   </style>
   <link rel="icon" href="img/logo/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
@@ -104,17 +78,10 @@
     <h1 class="font-display text-3xl md:text-4xl">Finalizar compra</h1>
     <p class="mt-3 max-w-3xl rounded border border-accent bg-surface-raised p-4 text-ink"><strong>Prototipo:</strong> no introduzcas datos reales. Esta página no procesa pagos ni guarda información.</p>
 
-    <ol aria-label="Pasos de compra" class="checkout-steps mt-6 grid grid-cols-3 gap-2 text-sm">
-      <li><a href="#datos-personales">1. Datos personales</a></li>
-      <li><a href="#direccion-entrega">2. Dirección</a></li>
-      <li><a href="#pago-tarjeta">3. Pago</a></li>
-    </ol>
-
     <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
-      <div id="checkout-error" class="checkout-error mb-4 hidden" role="alert" tabindex="-1" aria-live="assertive"></div>
-      <form class="checkout-form space-y-6" action="confirmacion-pedido.html" method="get" novalidate>
-        <fieldset id="datos-personales" class="block border-0 bg-surface p-0 target:block md:p-0">
-          <legend class="px-2 font-display text-2xl">1. Datos personales</legend>
+      <form class="checkout-form space-y-6" action="confirmacion-pedido.html" method="get">
+        <section id="datos-personales" aria-labelledby="datos-personales-titulo" class="border-0 bg-surface p-0 md:p-0">
+          <h2 id="datos-personales-titulo" class="font-display text-2xl">Datos personales</h2>
           <p class="mb-5 text-sm text-ink-muted">Usaremos estos datos solo como ejemplo visual.</p>
           <div class="grid gap-5 sm:grid-cols-2">
             <div><label for="nombre" class="block font-medium">Nombre</label><input id="nombre" type="text" autocomplete="given-name" minlength="2" maxlength="60" pattern="[\p{L}' \x2d]{2,60}" title="Introduce un nombre de 2 a 60 letras." required class="mt-1 min-h-11 w-full rounded border border-line bg-white px-3"></div>
@@ -122,31 +89,29 @@
             <div><label for="email" class="block font-medium">Correo electrónico</label><input id="email" type="email" autocomplete="email" maxlength="254" title="Introduce un correo válido con formato nombre@dominio.com." required class="mt-1 min-h-11 w-full rounded border border-line bg-white px-3"></div>
             <div><label for="telefono" class="block font-medium">Teléfono</label><input id="telefono" type="tel" autocomplete="tel" inputmode="tel" minlength="7" maxlength="20" title="Introduce un teléfono con al menos 7 caracteres." required class="mt-1 min-h-11 w-full rounded border border-line bg-white px-3"></div>
           </div>
-          <div class="mt-6 flex justify-end"><a href="#direccion-entrega" class="ml-auto inline-flex min-h-11 items-center justify-center rounded bg-brand px-6 py-3 font-medium text-white hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">Siguiente: dirección</a></div>
-        </fieldset>
+        </section>
 
-        <fieldset id="direccion-entrega" class="hidden rounded border border-line/40 bg-surface p-5 target:block md:p-6">
-          <legend class="px-2 font-display text-2xl">2. Dirección de entrega</legend>
+        <section id="direccion-entrega" aria-labelledby="direccion-entrega-titulo" class="bg-surface p-0">
+          <h2 id="direccion-entrega-titulo" class="font-display text-2xl">Dirección de entrega</h2>
           <div class="mt-2 grid gap-5 sm:grid-cols-2">
             <div class="sm:col-span-2"><label for="calle" class="block font-medium">Dirección</label><input id="calle" type="text" minlength="5" maxlength="120" title="Introduce una dirección de al menos 5 caracteres." required class="mt-1 min-h-11 w-full rounded border border-line bg-white px-3"></div>
             <div><label for="codigo-postal" class="block font-medium">Código postal</label><input id="codigo-postal" type="text" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" title="Introduce un código postal de 5 cifras." required class="mt-1 min-h-11 w-full rounded border border-line bg-white px-3"></div>
             <div><label for="ciudad" class="block font-medium">Ciudad</label><input id="ciudad" type="text" autocomplete="address-level2" minlength="2" maxlength="80" pattern="[\p{L}' \x2d]{2,80}" title="Introduce una ciudad de 2 a 80 letras." required class="mt-1 min-h-11 w-full rounded border border-line bg-white px-3"></div>
             <div class="sm:col-span-2"><label for="pais" class="block font-medium">País</label><input id="pais" type="text" autocomplete="country-name" minlength="2" maxlength="60" pattern="[\p{L}' \x2d]{2,60}" title="Introduce el nombre del país usando solo letras." required class="mt-1 min-h-11 w-full rounded border border-line bg-white px-3"></div>
           </div>
-          <div class="mt-6 flex flex-wrap items-center gap-4"><a href="#datos-personales" class="inline-flex min-h-11 items-center justify-center rounded border border-brand px-6 py-3 font-medium text-brand hover:bg-surface">Atrás</a><a href="#pago-tarjeta" class="ml-auto inline-flex min-h-11 items-center justify-center rounded bg-brand px-6 py-3 font-medium text-white hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">Siguiente: pago</a></div>
-        </fieldset>
+        </section>
 
-        <fieldset id="pago-tarjeta" class="hidden rounded border border-line/40 bg-surface p-5 target:block md:p-6">
-          <legend class="px-2 font-display text-2xl">3. Pago con tarjeta</legend>
-          <p class="mt-2 text-sm text-ink-muted">Campos de demostración. No introduzcas datos reales.</p>
+        <section id="pago-tarjeta" aria-labelledby="pago-tarjeta-titulo" class="bg-surface p-0">
+          <h2 id="pago-tarjeta-titulo" class="font-display text-2xl">Pago con tarjeta</h2>
+          <p class="mt-2 text-sm text-ink-muted">Campos de demostración. No introduzcas datos reales. Al pulsar «Finalizar compra», el navegador indicará los campos obligatorios o formatos incorrectos.</p>
           <div class="mt-5 grid gap-5 sm:grid-cols-2">
             <div class="sm:col-span-2"><label for="titular" class="block font-medium">Titular de la tarjeta</label><input id="titular" type="text" autocomplete="cc-name" minlength="2" maxlength="80" pattern="[\p{L}' \x2d]{2,80}" title="Introduce el nombre del titular usando solo letras." required class="mt-1 min-h-11 w-full rounded border border-line bg-white px-3"></div>
-            <div class="sm:col-span-2"><label for="numero-tarjeta" class="block font-medium">Número de tarjeta (solo números)</label><input id="numero-tarjeta" type="text" inputmode="numeric" autocomplete="cc-number" pattern="[0-9]{13,19}" minlength="13" maxlength="19" title="Introduce entre 13 y 19 cifras, sin espacios ni letras." required class="mt-1 min-h-11 w-full rounded border border-line bg-white px-3"></div>
-            <div><label for="caducidad" class="block font-medium">Caducidad (MM/AA)</label><input id="caducidad" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" pattern="(0[1-9]|1[0-2])/[0-9]{2}" maxlength="5" title="Introduce 4 cifras; el formato MM/AA se completa automáticamente." required class="mt-1 min-h-11 w-full rounded border border-line bg-white px-3"></div>
+            <div class="sm:col-span-2"><label for="numero-tarjeta" class="block font-medium">Número de tarjeta (solo números)</label><input id="numero-tarjeta" type="text" inputmode="numeric" autocomplete="cc-number" pattern="[0-9]{14,19}" minlength="14" maxlength="19" title="Introduce entre 14 y 19 cifras, solo números." aria-describedby="numero-tarjeta-ayuda" required class="mt-1 min-h-11 w-full rounded border border-line bg-white px-3"><p id="numero-tarjeta-ayuda" class="text-sm text-ink-muted">Escribe entre 14 y 19 cifras; no se permiten letras ni espacios.</p></div>
+            <div><label for="caducidad" class="block font-medium">Caducidad (MM/AA)</label><input id="caducidad" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" pattern="(0[1-9]|1[0-2])/[0-9]{2}" maxlength="5" title="Introduce el mes y el año con formato MM/AA, por ejemplo 08/28." required class="mt-1 min-h-11 w-full rounded border border-line bg-white px-3"></div>
             <div><label for="cvc" class="block font-medium">CVC (3 cifras)</label><input id="cvc" type="text" inputmode="numeric" autocomplete="cc-csc" pattern="[0-9]{3}" minlength="3" maxlength="3" title="Introduce exactamente 3 cifras." required class="mt-1 min-h-11 w-full rounded border border-line bg-white px-3"></div>
           </div>
-          <div class="mt-6 flex flex-wrap items-center gap-4"><a href="#direccion-entrega" class="inline-flex min-h-11 items-center justify-center rounded border border-brand px-6 py-3 font-medium text-brand hover:bg-surface">Atrás</a><button type="submit" class="ml-auto inline-flex min-h-11 items-center justify-center rounded bg-brand px-6 py-3 font-medium text-white hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">Finalizar compra</button></div>
-        </fieldset>
+          <div class="mt-6 flex w-full justify-end text-right"><button type="submit" class="ml-auto inline-flex min-h-11 w-auto items-center justify-center rounded bg-brand px-6 py-3 font-medium text-white hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">Finalizar compra</button></div>
+        </section>
       </form>
 
       <section aria-labelledby="resumen-titulo" class="order-summary">
@@ -156,87 +121,6 @@
       </section>
     </div>
   </main>
-
-  <script>
-    const checkoutForm = document.querySelector('.checkout-form');
-    const errorSummary = document.querySelector('#checkout-error');
-    const cardNumber = document.querySelector('#numero-tarjeta');
-    const expiry = document.querySelector('#caducidad');
-    const cvc = document.querySelector('#cvc');
-    const city = document.querySelector('#ciudad');
-    const country = document.querySelector('#pais');
-    const cardholder = document.querySelector('#titular');
-
-    const keepLetters = (field, limit) => {
-      const start = field.selectionStart;
-      const before = field.value.slice(0, start).replace(/[^\p{L}' \x2d]/gu, '').length;
-      field.value = field.value.replace(/[^\p{L}' \x2d]/gu, '').slice(0, limit);
-      const newPosition = Math.min(before, field.value.length);
-      field.setSelectionRange(newPosition, newPosition);
-    };
-
-    const keepDigits = (field, limit) => {
-      const start = field.selectionStart;
-      const before = field.value.slice(0, start).replace(/\D/g, '').length;
-      field.value = field.value.replace(/\D/g, '').slice(0, limit);
-      const newPosition = Math.min(before, field.value.length);
-      field.setSelectionRange(newPosition, newPosition);
-    };
-
-    cardNumber.addEventListener('input', () => keepDigits(cardNumber, 19));
-    cvc.addEventListener('input', () => keepDigits(cvc, 3));
-    city.addEventListener('input', () => keepLetters(city, 80));
-    country.addEventListener('input', () => keepLetters(country, 60));
-    cardholder.addEventListener('input', () => keepLetters(cardholder, 80));
-    expiry.addEventListener('input', () => {
-      const start = expiry.selectionStart;
-      const digitsBefore = expiry.value.slice(0, start).replace(/\D/g, '').length;
-      const digits = expiry.value.replace(/\D/g, '').slice(0, 4);
-      expiry.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
-      const caret = digitsBefore > 2 ? digitsBefore + 1 : digitsBefore;
-      expiry.setSelectionRange(Math.min(caret, expiry.value.length), Math.min(caret, expiry.value.length));
-    });
-
-    checkoutForm.addEventListener('submit', (event) => {
-      const invalidFields = [...checkoutForm.querySelectorAll('input')].filter((field) => !field.checkValidity());
-      checkoutForm.querySelectorAll('input').forEach((field) => {
-        field.classList.toggle('is-invalid', !field.checkValidity());
-        field.setAttribute('aria-invalid', String(!field.checkValidity()));
-      });
-      if (invalidFields.length === 0) return;
-
-      event.preventDefault();
-      const firstInvalid = invalidFields[0];
-      const fieldset = firstInvalid.closest('fieldset');
-      if (fieldset && !fieldset.checkVisibility()) {
-        location.hash = `#${fieldset.id}`;
-      }
-      const messages = invalidFields.map((field) => {
-        const fieldName = field.labels[0]?.textContent.trim() || 'Campo';
-        const reason = field.validity.valueMissing ? 'Este campo es obligatorio.' : field.validity.typeMismatch ? 'Revisa el formato del correo electrónico.' : field.title;
-        return `<li><a class="underline" href="#${field.closest('fieldset')?.id || 'datos-personales'}">${fieldName}: ${reason}</a></li>`;
-      });
-      errorSummary.innerHTML = `<strong>Revisa el formulario.</strong><ul class="mt-2 list-inside list-disc">${messages.join('')}</ul>`;
-      errorSummary.classList.remove('hidden');
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        firstInvalid.focus();
-        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        firstInvalid.reportValidity();
-      }));
-    });
-
-    checkoutForm.querySelectorAll('input').forEach((field) => {
-      field.addEventListener('input', () => {
-        if (field.checkValidity()) {
-          field.classList.remove('is-invalid');
-          field.setAttribute('aria-invalid', 'false');
-        }
-      });
-      field.addEventListener('blur', () => {
-        if (!field.checkValidity()) field.reportValidity();
-      });
-    });
-  </script>
 
   <!-- FOOTER: copiar sin cambios en todas las vistas -->
   <footer class="mt-16 border-t border-line/30 bg-surface-raised">

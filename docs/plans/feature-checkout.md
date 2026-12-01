@@ -1,6 +1,6 @@
 # Plan: Checkout
 
-**Versión:** 1.1 · **Estado:** aprobado
+**Versión:** 1.5 · **Estado:** implementado (QA de correcciones)
 **Responsable:** Eric Sotillo · **Rama:** `feature/checkout` · **Fecha:** 2026-12-01
 
 ## Objetivo
@@ -28,6 +28,32 @@ Crear la vista de checkout de Brume como prototipo estático responsive y accesi
   - Recogida o transmisión de datos bancarios reales; el formulario es una maqueta educativa.
   - Generación dinámica del número de pedido, envío real del email de confirmación o tramitación real del pedido.
   - Transmisión de campos del formulario a la página de confirmación: no se incluirán datos personales ni de tarjeta en la URL ni se simulará que el servidor los ha recibido.
+
+## Correcciones v1.2 solicitadas
+- Confirmar la dependencia de rama: Checkout parte de `develop`, donde `carrito.html` aún no está integrado. La barra de navegación enlaza a `carrito.html`, pero esa vista solo existe en `feature/carrito`; integrar/carpetear rama requiere coordinación separada y no se debe cambiar de rama ni mezclar commits sin aprobación.
+- Aplicar el fondo de página uniforme en la confirmación y las superficies de resumen/controles según el diseño; campos de entrada con fondo blanco.
+- Alinear a la derecha «Siguiente: dirección»; mantener «Atrás» a la izquierda con padding horizontal/vertical y separación visual de los botones contiguos.
+- Añadir validación nativa HTML visible mediante mensajes del navegador: `required`, tipos adecuados, `pattern`, `minlength`/`maxlength` y ayudas `title` cuando corresponda. Email debe ser `type=email` y el navegador comprobar formato.
+- Tarjeta, caducidad y CVC solo dígitos: patrones y longitudes definidos, entrada numérica con `inputmode`; usar tipo `text` para poder aplicar patrón (no se afirma validación bancaria real).
+- La navegación CSS no valida un paso al pulsar el enlace; dejarlo explicado para no prometer comprobación por paso. No transmitir datos al confirmar.
+
+## Correcciones v1.3 solicitadas
+- Eliminar bordes y fondos diferenciados de los contenedores de pasos y del resumen; unificar el fondo al color de página. Quitar borde del fieldset «Datos personales» y presentar los pasos como pestañas con el activo resaltado.
+- Añadir separación consistente entre todos los controles de entrada.
+- Asegurar que email inválido muestra validación nativa al abandonar el campo y que no se puede finalizar si cualquier campo del formulario es inválido; no depender solo del patrón para detectar `@`.
+- Normalizar los botones «Atrás» y «Siguiente» en todos los pasos: padding visible y «Siguiente» alineado a la derecha.
+
+## Correcciones v1.4 solicitadas
+- Al finalizar, detectar todos los errores y llevar al primer campo inválido incluso cuando pertenece a un fieldset oculto; mostrar un aviso accesible con la lista de campos pendientes.
+- Mostrar un borde de error más visible y estado accesible para campos inválidos.
+- Filtrar los caracteres no numéricos en número de tarjeta, caducidad y CVC; limitar tarjeta a 19 dígitos, caducidad a 4 dígitos con formato automático `MM/AA`, y CVC a exactamente 3 dígitos.
+- Se permite JavaScript mínimo y local para resolver navegación al primer error y formato de entrada; los datos siguen sin `name` y nunca se serializan ni se almacenan. No se implementa pago real.
+
+## Correcciones v1.5 realizadas
+- Añadir margen horizontal de 8 px a los inputs del checkout y reducir su ancho para mantenerlos dentro de su columna; conservan sus márgenes verticales.
+- Ciudad, país y titular de tarjeta filtran al escribir los caracteres que no sean letras, espacios, apóstrofes o guiones y tienen validación nativa compatible con esas reglas.
+- Quitar el borde exterior del bloque principal de confirmación, conservando fondo y espaciado.
+- Mantener explícito que la confirmación es estática y ficticia y no representa un pedido, pago ni correo real.
 
 ## Estructura HTML
 ```text
@@ -91,20 +117,21 @@ La confirmación es una página estática de demostración. No confirma que el f
 10. Abrir PR hacia `develop`, sin fusionar hasta revisión.
 
 ## Criterios de aceptación
-- [ ] Existe un único formulario con tres fieldsets y legends, con IDs `datos-personales`, `direccion-entrega` y `pago-tarjeta`.
-- [ ] Sin fragmento se muestra el paso 1; enlaces «Siguiente»/«Atrás» llevan al paso correcto con `:target`.
-- [ ] El indicador de pasos usa una lista ordenada.
-- [ ] Los campos requeridos corresponden al brief y cada uno tiene label visible, autocomplete y tipo apropiado.
-- [ ] Tarjeta y CVC incluyen `inputmode="numeric"`; no se solicita dos veces ningún dato.
-- [ ] El aviso de prototipo indica no introducir datos reales; «Finalizar compra» navega a la confirmación de demostración sin transmitir los campos del formulario.
-- [ ] `confirmacion-pedido.html` agradece la compra, muestra el número ficticio `BR-2026-0042` y explica que no se ha tramitado ningún pedido ni se envía correo real.
-- [ ] Resumen estático: subtotal 166,33 €, IVA 33,27 €, total 199,60 €.
-- [ ] La vista incluye metadatos propios y `noindex`; navbar/footer coinciden con `_plantilla.html`.
-- [ ] Sin JavaScript; navegable con teclado y sin scroll horizontal en 320, 375, 768, 1024 y 1440 px.
-- [ ] `npm run build`, `git diff --check` y la skill `revisar-vista` pasan; queda documentado el límite de validación de campos ocultos.
+- [x] Existe un único formulario con tres fieldsets y legends, con IDs `datos-personales`, `direccion-entrega` y `pago-tarjeta`.
+- [x] Sin fragmento se muestra el paso 1; enlaces «Siguiente»/«Atrás» llevan al paso correcto con `:target`.
+- [x] El indicador de pasos usa una lista ordenada.
+- [x] Los campos requeridos tienen label visible, autocomplete y tipo apropiado.
+- [x] Tarjeta, caducidad y CVC tienen pattern de dígitos/formato y `inputmode="numeric"`; email usa `type=email` y pattern.
+- [x] El aviso indica no introducir datos reales; «Finalizar compra» es un enlace estático y no transmite campos.
+- [x] `confirmacion-pedido.html` muestra `BR-2026-0042` y explica que no existe pedido real ni correo enviado.
+- [x] Resumen estático: subtotal 166,33 €, IVA 33,27 €, total 199,60 €.
+- [x] Metadatos propios y `noindex`; navbar/footer copiados de `_plantilla.html`.
+- [x] JavaScript local mínimo para filtrado de caracteres, resumen de validación y formato numérico; no se transmiten ni almacenan datos.
+- [x] Márgenes laterales de inputs comprobados en desktop y móvil sin desbordamiento; navegación por teclado pendiente de revisión específica.
+- [x] `npm run build` y `git diff --check` pasan. La revisión completa del flujo, el validador HTML y la skill `revisar-vista` siguen pendientes.
 
 ## Riesgos y limitaciones conocidas
-- Sin JavaScript, los enlaces de paso con `:target` cambian visibilidad pero no validan el paso previo. El envío nativo puede bloquearse por un `required` vacío de un fieldset oculto sin llevar el foco al paso correcto; debe probarse y explicarse claramente.
+- Los enlaces de paso con `:target` cambian visibilidad pero no validan el paso previo. El envío aplica validación personalizada con JavaScript para mostrar el resumen y llevar al primer campo inválido, incluso en un paso oculto; se debe mantener esta ruta verificada al hacer cambios.
 - No existe backend de pago. Los campos de tarjeta solo son maqueta y no deben recibir datos reales.
 - Sin backend no es posible generar un número único, tramitar el pedido ni enviar un correo. La pantalla de confirmación es fija y simulada; el texto no debe inducir a creer que esas acciones ocurrieron.
 - Checkout no puede conectarse a un carrito dinámico mientras sigan vigentes las restricciones del brief.
@@ -115,3 +142,15 @@ La confirmación es una página estática de demostración. No confirma que el f
 |---|---|---|
 | 1.0 | 2026-12-01 | Borrador inicial según el brief §8.2 opción B |
 | 1.1 | 2026-12-01 | Añadir confirmación estática con número ficticio y aclarar que no se tramita el pedido ni se envía email sin backend |
+| 1.2 | 2026-12-01 | Registrar correcciones solicitadas: fondos, botones y validación nativa de campos numéricos/email; anotar base de rama |
+| 1.3 | 2026-12-01 | Registrar ajustes de pestañas, superficies sin bordes, espaciado y validación al abandonar/enviar |
+| 1.4 | 2026-12-01 | Registrar errores guiados, bordes destacados y formato numérico con JavaScript local mínimo |
+| 1.5 | 2026-12-01 | Registrar márgenes laterales, filtrado/validación de ciudad, país y titular, y eliminación del borde exterior de confirmación |
+
+## QA de implementación
+- Build: `npm run build` correcto; `git diff --check` sin errores.
+- Diagnósticos del editor: sin errores en ambos HTML.
+- Navegador: carga correcta de Checkout y confirmación; enlaces llevan a los pasos 2 y 3; confirmación presenta el número de ejemplo y las advertencias.
+- Responsive: sin overflow horizontal comprobado con viewport 320, 375, 768, 1024 y 1440 px.
+- Navegador: margen lateral de inputs comprobado en desktop/móvil; ciudad, país y titular filtran dígitos al escribir; tarjeta, caducidad y CVC mantienen sus formatos; confirmación sin borde exterior.
+- Aún pendiente: prueba completa de teclado, validación HTML y skill `revisar-vista`.

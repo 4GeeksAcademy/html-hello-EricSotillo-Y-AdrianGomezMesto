@@ -53,9 +53,11 @@ Todas las vistas incluyen la **misma navbar y el mismo footer** (sección 6) y e
 ### 3.2 Catálogo
 - Barra de filtros antes del listado: **categoría** y **talla**.
 - Rejilla de productos **4×5** (20 productos visibles).
-- Cada card enlaza a `producto.html`. En el prototipo hay una sola vista de producto representativa.
+- Cada card enlaza a la ruta individual definida en el contrato de la sección 8.3. En el prototipo, cada SKU tendrá su propio `index.html` estático bajo `producto/<SKU>/`, compartiendo el diseño de la vista de producto.
 
 ### 3.3 Vista de producto
+- Cada producto se sirve bajo una URL estable con formato `/producto/<SKU>/` (por ejemplo, `/producto/PAN-002/`). Para hosting estático, la ruta corresponde a `producto/<SKU>/index.html`; no se interpretan parámetros de consulta para cambiar el producto.
+- Las fichas comparten la misma estructura y diseño, pero contienen datos específicos del SKU (nombre, imágenes, precio, talla, material, descripción y datos SEO).
 - Dos columnas:
   - Izquierda: foto del producto, ocupando aproximadamente la mitad del ancho.
   - Derecha: nombre, código de referencia (SKU), talla, precio, selector de cantidad y botón **"Añadir al carrito"**.
@@ -220,6 +222,13 @@ Es un formulario HTML que navega al carrito:
 - Atributos `autocomplete` en todos los campos (WCAG 1.3.5).
 - **Limitaciones conocidas (sin JS):** "Siguiente" no valida el paso actual, y si al pulsar "Pagar" falta un campo obligatorio de un paso oculto, el navegador bloquea el envío sin mostrar el error. Se documenta y se prueba en el plan `docs/plans/feature-checkout.md`.
 
+### 8.3 Rutas de detalle de producto
+- Cada SKU tiene una ruta canónica `/producto/<SKU>/`, usando el SKU del catálogo (p. ej., `/producto/CAM-001/`, `/producto/PAN-002/`, `/producto/ACC-002/`).
+- En el prototipo estático, cada ruta se materializa como `producto/<SKU>/index.html`. No se usa `producto.html?producto=<SKU>`: HTML estático no cambia sus datos según query string y el proyecto no permite JavaScript.
+- Todos los enlaces de Home, Catálogo y Carrito deben apuntar a la ruta del SKU mostrado.
+- Cada página mantiene la plantilla común, pero expone contenido real del SKU enlazado; no se permite que todas las rutas muestren CAM-001.
+- Esta convención es para el prototipo estático. Una futura migración a CMS/backend puede resolver las mismas URLs mediante una plantilla dinámica, sin cambiar los enlaces públicos.
+
 ---
 
 ## 9. Accesibilidad
@@ -311,3 +320,4 @@ Las reglas de trabajo (Git, Conventional Commits, pull requests, propiedad de ar
 | 0.3 | 2026-11-28 | Marca renombrada a Brume; imágenes de producto organizadas por carpeta de categoría |
 | 0.4 | 2026-11-28 | CAL-003 y CAL-004 renombrados para coincidir con sus fotos |
 | 0.5 | 2026-11-28 | Decisión de idioma: desarrollo solo en español; la traducción a FR/EN se decide al final |
+| 0.6 | 2026-12-01 | Definir rutas canónicas `/producto/<SKU>/` y materialización estática por SKU; sustituir la vista representativa en los enlaces de producto |

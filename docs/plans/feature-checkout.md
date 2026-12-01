@@ -1,6 +1,6 @@
 # Plan: Checkout
 
-**Versión:** 2.0 · **Estado:** implementación sin JavaScript lista para PR
+**Versión:** 2.1 · **Estado:** PR #7 abierta hacia `develop`; revisión de Adrián solicitada
 **Responsable:** Eric Sotillo · **Rama:** `feature/checkout` · **Fecha:** 2026-12-02
 
 ## Objetivo
@@ -70,6 +70,7 @@ Crear la vista de checkout de Brume como prototipo estático responsive y accesi
 - El número de tarjeta usa `inputmode="numeric"`, `pattern="[0-9]{14,19}"`, longitud máxima de 19 y longitud mínima de 14. HTML valida dígitos y longitud al enviar, pero no puede bloquear letras durante la escritura sin JavaScript.
 - Se indican junto al campo las restricciones del número de tarjeta; el navegador mantiene sus mensajes de validación nativos.
 - QA: build y diff-check correctos; usuario confirma funcionamiento y resultado limpio en W3C; comprobado que el navegador enfoca el primer control obligatorio inválido y que el patrón acepta/rechaza los valores previstos.
+- PR #7 abierta a `develop` y revisión solicitada a Adrián (`adriangm23`). La PR aún no está fusionada; atender los comentarios antes de cerrar la revisión.
 
 ## Estructura HTML
 ```text
@@ -165,6 +166,7 @@ La confirmación es una página estática de demostración. No confirma que el f
 | 1.8 | 2026-12-01 | Registrar resultado W3C limpio confirmado por el usuario tras retirar autocomplete inválido de Dirección; QA externo completado |
 | 1.9 | 2026-12-01 | Alinear Checkout con la política sin JavaScript y reemplazar los pasos por secciones continuas con validación nativa |
 | 2.0 | 2026-12-02 | Registrar ajustes visuales, validación de 14–19 dígitos, QA del navegador y resultado W3C confirmado |
+| 2.1 | 2026-12-02 | Registrar PR #7 abierta y solicitud de revisión a Adrián; integración pendiente |
 
 ## QA de implementación
 - Build: `npm run build` correcto; `git diff --check` sin errores.
@@ -176,3 +178,4 @@ La confirmación es una página estática de demostración. No confirma que el f
 - Responsive: 320, 375, 768, 1024 y 1440 px sin overflow horizontal.
 - Usuario confirma: teclado, zoom 200 %, lector de pantalla y demás comprobaciones funcionan.
 - W3C: usuario confirma Checkout sin errores tras retirar `autocomplete` de Dirección; confirmación-pedido.html también reportada OK.
+- PR: #7 abierta contra `develop`; revisión solicitada a `adriangm23`; no fusionada al actualizar este documento.

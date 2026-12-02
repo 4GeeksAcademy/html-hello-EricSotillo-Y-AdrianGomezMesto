@@ -1,13 +1,16 @@
 # Plan: Vista de producto
 
-**Versión:** 1.1 · **Estado:** en curso
+**Versión:** 1.2 · **Estado:** en curso
 
 ## Problema y enfoque
 
-Crear la vista de producto (`producto.html`) de Brume con un **diseño en dos columnas** (imagen a la izquierda, información a la derecha) que presenta la información principal del producto, un selector de cantidad y un botón "Añadir al carrito". Debajo, una sección de descripción detallada con materiales y uso recomendado.
+Mantener el diseño de producto definido en `producto.html` y ofrecer una ficha estática específica para cada uno de los 20 SKU, bajo `producto/<SKU>/index.html`. Las tarjetas deben abrir la ficha de la prenda seleccionada; no se usarán parámetros de consulta para cambiar una página HTML estática.
 
 **Requisitos clave:**
 - Diseño responsive: 2 columnas en desktop, 1 en mobile.
+- Cada SKU debe mostrar sus propios nombre, imagen, precio, material y metadatos SEO, de acuerdo con `memory-bank/projectBrief.md`.
+- Los textos solo incluirán información respaldada por el brief; no se inventarán características ni usos recomendados.
+- Los enlaces de Inicio, Catálogo y Carrito deben apuntar a la ruta del SKU mostrado; los cambios en vistas de otros responsables se coordinan por separado.
 - Navbar y footer idénticos a `_plantilla.html`.
 - Formulario "Añadir al carrito" que navega a `carrito.html` con parámetros `producto`, `talla` y `cantidad`.
 - SEO: metadatos únicos y breadcrumb visible. Se omite JSON-LD porque requiere `<script>`, prohibido por las reglas del proyecto.
@@ -17,56 +20,29 @@ Crear la vista de producto (`producto.html`) de Brume con un **diseño en dos co
 
 ## Tareas
 
-1. **Crear estructura base de `producto.html`**
-   - Copiar navbar y footer de `_plantilla.html`.
-   - Crear `<main>` con breadcrumb visible.
-   - Usar 2 `<section>` para: (1) imagen + info, (2) descripción.
-   - Aplicar responsive: `grid grid-cols-1 md:grid-cols-2 gap-8` o similar.
+1. **Actualizar los enlaces a las rutas canónicas**
+   - Usar `/producto/<SKU>/` materializada como `producto/<SKU>/index.html`, según la sección 8.3 del brief.
+   - Actualizar las tarjetas de Inicio y Catálogo bajo la responsabilidad de Adrián.
+   - Coordinar con Eric el enlace de Carrito, sin editar su vista en esta rama.
 
-2. **Columna izquierda: imagen del producto**
-   - Usar `img/products/camisas/camisa-lino-blanca.webp` como ejemplo (CAM-001).
-   - Atributos obligatorios: `width`, `height`, `alt`, `loading="lazy"`.
-   - Contenedor con aspecto 4:5 (proporciones de ropa).
-   - En mobile: ancho 100 %; en desktop: ancho ≈ 50 % del contenedor.
+2. **Crear una ficha por cada SKU**
+   - Reutilizar la estructura y diseño de la ficha existente de CAM-001.
+   - Mantener la navegación y recursos funcionando desde directorios anidados.
+   - Obtener nombre, SKU, precio, material y slug de imagen de la tabla de productos del brief.
+   - Usar datos factuales y metadatos propios del SKU; no copiar CAM-001 como contenido de otras fichas.
 
-3. **Columna derecha: información del producto**
-   - `<h1>`: "Camisa de lino blanca" (único h1 de la página).
-   - SKU/Código: "CAM-001" (texto más pequeño, `text-ink-muted`).
-   - Selector de talla: `<fieldset>` + `<legend>` + radio buttons o `<select>`. Opciones: XS, S, M, L, XL.
-   - Selector de cantidad: `<input type="number" min="1" max="10" value="1" required>`.
-   - Precio: "59,90 €" (destacado, `font-display` o similar).
-   - Botón "Añadir al carrito": `<form action="carrito.html" method="get">` con campos ocultos `producto="CAM-001"` y visibles `talla` y `cantidad`.
-   - Contraste mínimo 4.5:1; labels visible y `for=""`.
+3. **Preservar la estructura y el formulario de producto**
+   - Mantener el diseño en dos columnas en escritorio y una en móvil, la navegación, el breadcrumb y las secciones semánticas.
+   - El formulario enviará el SKU correspondiente en `producto`, además de `talla` y `cantidad`.
 
-4. **Sección de descripción**
-   - Encabezado `<h2>`: "Descripción" o "Detalles del producto".
-   - Subsecciones:
-     - **Materiales:** Lino europeo (100 %).
-     - **Uso recomendado:** Veranos frescos, oficina casual, paseos en la ciudad.
-   - Usar `<dl>` (definition list) o `<section>` con `<h3>` para cada subsección.
-
-5. **SEO y metadatos**
-   - `<title>`: "Camisa de lino blanca | Brume"
-   - `<meta name="description">`: "Camisa de lino europeo, cómoda y versátil. 59,90 €. Materiales naturales, hecha en Europa."
-   - No añadir JSON-LD: su implementación requiere `<script>`, prohibido por `AGENTS.md`; usar breadcrumb visible.
-
-6. **Accesibilidad**
-   - Skip link "Saltar al contenido".
-   - Único `<h1>`.
-   - Foco visible en botones y formularios.
-   - Labels visibles y asociados con `for=""` en talla y cantidad.
-   - `alt` descriptivo en la imagen del producto.
-   - Atributos `autocomplete` en el selector de talla (si es `<input>`).
-   - Atributos `type`, `name`, `id` correctos.
-
-7. **Validación y compilación**
-   - Ejecutar `npm run build` y verificar que la compilación pase sin errores.
-   - Revisar con la skill `revisar-vista` (semántica, accesibilidad, responsive, SEO, Tailwind, rendimiento).
-   - No realizar prueba visual en navegador en este plan (se pospone a la implementación).
+4. **Verificar**
+   - Comprobar el mapeo de los 20 SKU a sus directorios, datos y enlaces.
+   - Ejecutar `npm run build` y revisar la vista con la skill `revisar-vista`.
 
 ## Notas
 
-- **Producto de ejemplo:** CAM-001 (Camisa de lino blanca, 59,90 €). Los datos se obtienen del `projectBrief.md` (tabla de catálogo).
+- **Ficha existente:** `producto.html` presenta CAM-001 y sirve como base visual. Cada SKU tendrá su propia ruta según la sección 8.3 del brief.
+- Los datos de producto se obtienen de `memory-bank/projectBrief.md`; no se añaden descripciones ni usos no respaldados por esa fuente.
 - **Responsable:** Adrián (según AGENTS.md).
 - **Rama:** `feature/producto` (sale de `develop`).
 - **Sin JavaScript:** el formulario navega con GET, sin AJAX ni dinámicos.
@@ -77,8 +53,9 @@ Crear la vista de producto (`producto.html`) de Brume con un **diseño en dos co
 
 ## Criterio de aceptación
 
-- `producto.html` existe, es válido HTML y compila CSS sin errores.
-- Formulario "Añadir al carrito" está implementado y navega a `carrito.html` con parámetros.
+- Cada uno de los 20 SKU tiene una página `producto/<SKU>/index.html` con contenido específico y enlazable.
+- Las tarjetas de Inicio, Catálogo y Carrito apuntan al SKU que presentan (el enlace de Carrito se coordina con su responsable).
+- El formulario "Añadir al carrito" envía el SKU de esa ficha a `carrito.html` junto con talla y cantidad.
 - Diseño es responsive (2 columnas en desktop, 1 en mobile) sin scroll horizontal desde 320 px.
 - SEO: `<title>`, `<meta name="description">` únicos y breadcrumb visible; JSON-LD se omite por la prohibición de `<script>`.
 - Accesibilidad: skip link, h1 único, foco visible, labels y `alt`.
@@ -91,3 +68,4 @@ Crear la vista de producto (`producto.html`) de Brume con un **diseño en dos co
 |---|---|---|
 | 1.0 | 2026-11-29 | Versión inicial del plan |
 | 1.1 | 2026-11-29 | Omitir JSON-LD por la prohibición de `<script>` e incluir breadcrumb visible |
+| 1.2 | 2026-12-02 | Añadir fichas estáticas y enlaces específicos para los 20 SKU |

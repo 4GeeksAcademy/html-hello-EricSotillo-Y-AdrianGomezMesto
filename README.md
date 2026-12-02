@@ -4,7 +4,7 @@ Prototipo visual y funcional de la tienda online de **Brume**, una marca fictici
 
 5 vistas enlazadas (Home, Catálogo, Producto, Carrito y Checkout) con **HTML semántico y Tailwind CSS v4**, sin JavaScript, accesible (WCAG 2.2 AA) y responsive.
 
-**Estado:** en desarrollo; Checkout está en revisión (PR #7) y Carrito está implementado en una rama pendiente de PR · **URL pública:** pendiente
+**Estado:** ✅ Finalizado. Todo integrado en `develop`. QA superado — HTML válido (W3C 0 errores), Schema.org validado, responsive, Lighthouse Performance 98, Accesibilidad 100, SEO 100, Best Practices 96.
 
 ## Arrancar el proyecto
 
@@ -28,12 +28,14 @@ Y abre http://localhost:3000. Sirve cualquier servidor estático, por ejemplo Li
 
 | Ruta | Contenido |
 |---|---|
-| `index.html`, `catalogo.html`, `producto.html`, `carrito.html`, `checkout.html` | Las 5 vistas; Carrito y Checkout están pendientes de integrar en `develop` |
+| `index.html`, `catalogo.html`, `carrito.html`, `checkout.html`, `confirmacion-pedido.html` | Las 5 vistas + página de confirmación |
+| `producto/<sku>/index.html` | 20 páginas de producto (SKU) con Schema.org Product+Offer+BreadcrumbList |
 | `_plantilla.html` | Esqueleto para crear cada vista, con la navbar y el footer comunes |
 | `_componentes.html` | Referencia de botones, card de producto y campos de formulario |
 | `src/input.css` | Entrada de Tailwind: tokens de marca (`@theme`) y foco global |
 | `css/styles.css` | CSS generado (no se edita a mano) |
 | `img/` | Logo, hero y productos (`img/products/<categoría>/`) |
+| `docs/test/` | Resultados de Lighthouse (desktop y mobile) |
 | `memory-bank/projectBrief.md` | Brief: marca, alcance, productos y contratos entre vistas |
 | `docs/plans/` | Planes versionados de cada funcionalidad |
 
@@ -46,7 +48,18 @@ Las reglas del equipo (Git, Conventional Commits, pull requests, "primero el pla
 | Persona | Vistas |
 |---|---|
 | Adrián Gómez Mesto | Home, Catálogo, Producto |
-| Eric Sotillo | Carrito, Checkout |
+| Eric Sotillo | Carrito, Checkout, Confirmación |
+
+## QA / Lighthouse
+
+| Categoría | Score |
+|---|---|
+| **Performance** | 98/100 🟢 |
+| **Accessibility** | 100/100 🟢 |
+| **Best Practices** | 96/100 🟢 |
+| **SEO** | 100/100 🟢 |
+
+Resultados completos en [`docs/test/`](docs/test/).
 
 ## Créditos
 

@@ -4,7 +4,7 @@ Prototipo visual y funcional de la tienda online de **Brume**, una marca fictici
 
 5 vistas enlazadas (Home, Catálogo, Producto, Carrito y Checkout) con **HTML semántico y Tailwind CSS v4**, sin JavaScript, accesible (WCAG 2.2 AA) y responsive.
 
-**Estado:** en desarrollo · **URL pública:** pendiente
+**Estado:** en desarrollo; Checkout está en revisión (PR #7) y Carrito está implementado en una rama pendiente de PR · **URL pública:** pendiente
 
 ## Arrancar el proyecto
 
@@ -28,7 +28,7 @@ Y abre http://localhost:3000. Sirve cualquier servidor estático, por ejemplo Li
 
 | Ruta | Contenido |
 |---|---|
-| `index.html`, `catalogo.html`, `producto.html`, `carrito.html`, `checkout.html` | Las 5 vistas (en desarrollo) |
+| `index.html`, `catalogo.html`, `producto.html`, `carrito.html`, `checkout.html` | Las 5 vistas; Carrito y Checkout están pendientes de integrar en `develop` |
 | `_plantilla.html` | Esqueleto para crear cada vista, con la navbar y el footer comunes |
 | `_componentes.html` | Referencia de botones, card de producto y campos de formulario |
 | `src/input.css` | Entrada de Tailwind: tokens de marca (`@theme`) y foco global |

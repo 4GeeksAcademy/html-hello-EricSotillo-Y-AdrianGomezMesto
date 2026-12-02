@@ -84,6 +84,7 @@ La tabla tendrá una alternativa de presentación en móvil como tarjetas apilad
 - [x] `carrito.html` incluye los tres artículos exactos y sus miniaturas correctas; los tres archivos WebP existen.
 - [x] Cada artículo muestra producto, talla, precio unitario, cantidad y total por línea en móvil y escritorio.
 - [x] El resumen muestra 166,33 € de subtotal, 33,27 € de IVA y 199,60 € de total.
+- [x] El CTA «Proceder al pago» enlaza a `checkout.html` (la vista existe en `feature/checkout`; la integración funcional depende de fusionar la PR #7).
 - [x] El CTA «Proceder al pago» enlaza a `checkout.html` (el destino aún no está implementado y responde 404 en el servidor local; integración funcional pendiente).
 - [x] CAM-001, PAN-002 y ACC-002 enlazan respectivamente a `/producto/CAM-001/`, `/producto/PAN-002/` y `/producto/ACC-002/` tanto en móvil como en escritorio (destinos de Adrián, aún no implementados y responden 404 en el servidor local).
 - [x] No se presenta un botón para eliminar artículos que no pueda funcionar; cualquier soporte futuro requiere aprobar primero el cambio de stack/contrato.
@@ -92,6 +93,10 @@ La tabla tendrá una alternativa de presentación en móvil como tarjetas apilad
 - [x] Sin scroll horizontal en 320, 375, 768, 1024 y 1440 px; se verificó el cambio de tarjetas móviles a tabla de escritorio.
 - [x] `npm run build` termina correctamente, `git diff --check` no reporta errores y el editor no detecta errores en el HTML ni en el plan.
 - [ ] Revisión completa con lector de pantalla, zoom al 200 % y validador HTML externo; no realizada en esta comprobación local.
+- [ ] Revisión funcional end-to-end con checkout y rutas SKU después de integrar las PR correspondientes.
+
+### Registro de verificación local (2026-12-01)
+- Verificación local de esta rama, 2026-12-01: `carrito.html` y `catalogo.html` respondían 200; Checkout y rutas SKU aún no estaban integrados en la rama probada. Checkout ya está implementado en `feature/checkout` y su PR #7 sigue abierta; rutas SKU dependen de sus propias vistas.
 - [ ] Revisión funcional end-to-end con checkout y rutas SKU una vez integrados sus destinos.
 
 ### Registro de verificación local (2026-12-01)
@@ -102,6 +107,7 @@ La tabla tendrá una alternativa de presentación en móvil como tarjetas apilad
 ## Riesgos y limitaciones conocidas
 - Es un carrito de ejemplo estático: no incorpora los parámetros GET de `producto.html`, no cambia cantidades y no mantiene estado entre páginas, por la prohibición de JavaScript.
 - La petición de quitar artículos no es implementable dentro de las restricciones vigentes (HTML + Tailwind, sin JS ni backend). No simular su funcionamiento con un botón sin efecto.
+- El contrato de rutas está integrado, pero las fichas por SKU todavía dependen de la implementación/integración de Adrián. Los enlaces podrían responder 404 hasta que esas páginas se integren; no crear esas páginas dentro de la tarea de carrito de Eric.
 - El contrato de rutas está integrado, pero las fichas por SKU todavía dependen de la implementación de Adrián. Los enlaces quedarán establecidos conforme al contrato y podrían responder 404 hasta que esas páginas se integren; no crear esas páginas dentro de la tarea de carrito de Eric.
 - La presentación de tabla como tarjetas en móvil debe verificarse con lector de pantalla para evitar perder asociaciones entre celdas y encabezados.
 - Los precios unitarios incluyen IVA; los totales del resumen separan el IVA incluido según el cálculo establecido en el brief.

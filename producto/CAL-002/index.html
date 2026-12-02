@@ -8,6 +8,37 @@
   <meta name="theme-color" content="#f7f4ef">
   <link rel="icon" href="../../img/logo/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../css/styles.css">
+<script type=""application/ld+json"">
+{
+  ""@context"": ""https://schema.org"",
+  ""@graph"": [
+    {
+      ""@type"": ""BreadcrumbList"",
+      ""itemListElement"": [
+        {""@type"": ""ListItem"", ""position"": 1, ""name"": ""Inicio"", ""item"": ""https://brume.example/index.html""},
+        {""@type"": ""ListItem"", ""position"": 2, ""name"": ""Catálogo"", ""item"": ""https://brume.example/catalogo.html""},
+        {""@type"": ""ListItem"", ""position"": 3, ""name"": ""Calzado"", ""item"": ""https://brume.example/catalogo.html?categoria=calzado""},
+        {""@type"": ""ListItem"", ""position"": 4, ""name"": ""Mocasines de ante marrón""}
+      ]
+    },
+    {
+      ""@type"": ""Product"",
+      ""name"": ""Mocasines de ante marrón"",
+      ""sku"": ""CAL-002"",
+      ""category"": ""Calzado"",
+      ""material"": ""Ante"",
+      ""image"": ""../../img/products/calzado/mocasines-ante-marron.webp"",
+      ""description"": ""Mocasines de ante marrón, elegancia informal."",
+      ""offers"": {
+        ""@type"": ""Offer"",
+        ""priceCurrency"": ""EUR"",
+        ""price"": ""119.90"",
+        ""availability"": ""https://schema.org/InStock""
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body class="flex min-h-screen flex-col bg-surface font-sans text-ink antialiased">
 

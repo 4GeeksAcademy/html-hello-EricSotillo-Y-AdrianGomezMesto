@@ -8,6 +8,37 @@
   <meta name="theme-color" content="#f7f4ef">
   <link rel="icon" href="../../img/logo/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../css/styles.css">
+<script type=""application/ld+json"">
+{
+  ""@context"": ""https://schema.org"",
+  ""@graph"": [
+    {
+      ""@type"": ""BreadcrumbList"",
+      ""itemListElement"": [
+        {""@type"": ""ListItem"", ""position"": 1, ""name"": ""Inicio"", ""item"": ""https://brume.example/index.html""},
+        {""@type"": ""ListItem"", ""position"": 2, ""name"": ""Catálogo"", ""item"": ""https://brume.example/catalogo.html""},
+        {""@type"": ""ListItem"", ""position"": 3, ""name"": ""Calzado"", ""item"": ""https://brume.example/catalogo.html?categoria=calzado""},
+        {""@type"": ""ListItem"", ""position"": 4, ""name"": ""Zapatillas de piel blancas""}
+      ]
+    },
+    {
+      ""@type"": ""Product"",
+      ""name"": ""Zapatillas de piel blancas"",
+      ""sku"": ""CAL-001"",
+      ""category"": ""Calzado"",
+      ""material"": ""Piel de curtido vegetal"",
+      ""image"": ""../../img/products/calzado/zapatillas-piel-blancas.webp"",
+      ""description"": ""Zapatillas de piel blanca, estilo atemporal y producción responsable."",
+      ""offers"": {
+        ""@type"": ""Offer"",
+        ""priceCurrency"": ""EUR"",
+        ""price"": ""99.90"",
+        ""availability"": ""https://schema.org/InStock""
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body class="flex min-h-screen flex-col bg-surface font-sans text-ink antialiased">
 

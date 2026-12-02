@@ -8,6 +8,16 @@
   <meta name="theme-color" content="#f7f4ef">
   <link rel="icon" href="img/logo/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
+<script type=""application/ld+json"">
+{
+  ""@context"": ""https://schema.org"",
+  ""@type"": ""BreadcrumbList"",
+  ""itemListElement"": [
+    {""@type"": ""ListItem"", ""position"": 1, ""name"": ""Inicio"", ""item"": ""https://brume.example/index.html""},
+    {""@type"": ""ListItem"", ""position"": 2, ""name"": ""Catálogo""}
+  ]
+}
+</script>
 </head>
 <body class="flex min-h-screen flex-col bg-surface font-sans text-ink antialiased">
 
@@ -62,7 +72,14 @@
   <!-- FIN NAVBAR -->
 
   <main id="contenido" tabindex="-1" class="mx-auto w-full max-w-7xl flex-1 px-4 py-10 focus:outline-none md:px-6">
-    <h1 class="font-display text-3xl md:text-4xl">Catálogo</h1>
+    <nav aria-label="Migas de pan">
+      <ol class="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
+        <li><a href="index.html" class="hover:text-ink hover:underline">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-ink">Catálogo</li>
+      </ol>
+    </nav>
+<h1 class="font-display text-3xl md:text-4xl">Catálogo</h1>
     <p class="mt-2 max-w-2xl text-ink-muted">Prendas atemporales y accesorios de materiales naturales, creados para acompañarte durante mucho tiempo.</p>
 
     <div id="catalogo" class="[&:has(#categoria-camisas:checked)_#productos-grid>li:not(.categoria-camisas)]:hidden [&:has(#categoria-pantalones:checked)_#productos-grid>li:not(.categoria-pantalones)]:hidden [&:has(#categoria-calzado:checked)_#productos-grid>li:not(.categoria-calzado)]:hidden [&:has(#categoria-accesorios:checked)_#productos-grid>li:not(.categoria-accesorios)]:hidden [&:has(#talla-xs:checked)_#productos-grid>li:not(.talla-ropa)]:hidden [&:has(#talla-s:checked)_#productos-grid>li:not(.talla-ropa)]:hidden [&:has(#talla-m:checked)_#productos-grid>li:not(.talla-ropa)]:hidden [&:has(#talla-l:checked)_#productos-grid>li:not(.talla-ropa)]:hidden [&:has(#talla-xl:checked)_#productos-grid>li:not(.talla-ropa)]:hidden [&:has(#talla-36:checked)_#productos-grid>li:not(.talla-calzado)]:hidden [&:has(#talla-37:checked)_#productos-grid>li:not(.talla-calzado)]:hidden [&:has(#talla-38:checked)_#productos-grid>li:not(.talla-calzado)]:hidden [&:has(#talla-39:checked)_#productos-grid>li:not(.talla-calzado)]:hidden [&:has(#talla-40:checked)_#productos-grid>li:not(.talla-calzado)]:hidden [&:has(#talla-41:checked)_#productos-grid>li:not(.talla-calzado)]:hidden [&:has(#talla-42:checked)_#productos-grid>li:not(.talla-calzado)]:hidden [&:has(#talla-43:checked)_#productos-grid>li:not(.talla-calzado)]:hidden [&:has(#talla-44:checked)_#productos-grid>li:not(.talla-calzado)]:hidden [&:has(#talla-45:checked)_#productos-grid>li:not(.talla-calzado)]:hidden [&:has(#talla-unica:checked)_#productos-grid>li:not(.talla-unica)]:hidden">

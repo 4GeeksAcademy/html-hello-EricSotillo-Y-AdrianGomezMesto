@@ -8,6 +8,37 @@
   <meta name="theme-color" content="#f7f4ef">
   <link rel="icon" href="../../img/logo/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../css/styles.css">
+<script type=""application/ld+json"">
+{
+  ""@context"": ""https://schema.org"",
+  ""@graph"": [
+    {
+      ""@type"": ""BreadcrumbList"",
+      ""itemListElement"": [
+        {""@type"": ""ListItem"", ""position"": 1, ""name"": ""Inicio"", ""item"": ""https://brume.example/index.html""},
+        {""@type"": ""ListItem"", ""position"": 2, ""name"": ""Catálogo"", ""item"": ""https://brume.example/catalogo.html""},
+        {""@type"": ""ListItem"", ""position"": 3, ""name"": ""Pantalones"", ""item"": ""https://brume.example/catalogo.html?categoria=pantalones""},
+        {""@type"": ""ListItem"", ""position"": 4, ""name"": ""Pantalón de lino oliva""}
+      ]
+    },
+    {
+      ""@type"": ""Product"",
+      ""name"": ""Pantalón de lino oliva"",
+      ""sku"": ""PAN-003"",
+      ""category"": ""Pantalones"",
+      ""material"": ""Lino europeo"",
+      ""image"": ""../../img/products/pantalones/pantalon-lino-oliva.webp"",
+      ""description"": ""Pantalón de lino en tono oliva, fresco y elegante."",
+      ""offers"": {
+        ""@type"": ""Offer"",
+        ""priceCurrency"": ""EUR"",
+        ""price"": ""69.90"",
+        ""availability"": ""https://schema.org/InStock""
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body class="flex min-h-screen flex-col bg-surface font-sans text-ink antialiased">
 

@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/* Tokens de diseño de Brume. Fuente: memory-bank/projectBrief.md, sección 5.1. */
+@theme {
+  --color-surface: #f7f4ef;
+  --color-surface-raised: #ffffff;
+  --color-ink: #1f1d1b;
+  --color-ink-muted: #5c5752;
+  --color-line: #8a847d;
+  --color-brand: #2f4a3a;
+  --color-brand-strong: #22362a;
+  --color-accent: #a8532d;
+  --color-error: #b42318;
+  --color-success: #2e6b3f;
+
+  --font-display: ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Foco visible común a todo el sitio (WCAG 2.4.7 y 2.4.13). */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}

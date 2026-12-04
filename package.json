@@ -1,0 +1,14 @@
+{
+  "name": "html-hello-shopping",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prototipo de tienda online con HTML semántico y Tailwind CSS v4.",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./css/styles.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./css/styles.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
